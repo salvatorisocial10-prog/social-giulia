@@ -1,0 +1,12 @@
+# Pubblica SOLO i file del sito: tutto il resto resta sul computer
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/style.css
+!/script.js
+!/recensioni.js
+!/contatti/
+!/preventivi/
+!/privacy/
+!/cookie/

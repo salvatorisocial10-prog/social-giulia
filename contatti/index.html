@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contatti | Social.Giulia – Ponte Creativo</title>
+  <meta name="description" content="Raccontami cosa vuoi realizzare: compila il modulo e scrivimi su WhatsApp, ti rispondo entro 48 ore. Social.Giulia – Ponte Creativo, Marche." />
+  <meta property="og:title" content="Contatti | Social.Giulia – Ponte Creativo" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#1F2A44" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F2A44'/%3E%3Cpath d='M10 44 Q32 14 54 44' fill='none' stroke='%23F26B4F' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M10 44h44' stroke='%23FBF6EF' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Vai al contenuto</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="../index.html" class="logo" aria-label="Social.Giulia – Ponte Creativo, torna alla home">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M8 44 Q32 12 56 44" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+          <path d="M8 44h48" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+          <path d="M20 44V34M32 44V26M44 44V34" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+        </svg>
+        <span class="logo-text"><span>Social<span class="dot">.</span>Giulia</span> <small>Ponte Creativo</small></span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navigazione principale">
+        <ul>
+          <li><a href="../index.html#chi-sono">Chi sono</a></li>
+          <li><a href="../index.html#servizi">Servizi</a></li>
+          <li><a href="../preventivi/index.html">Preventivi</a></li>
+          <li><a href="index.html" class="active" aria-current="page">Contatti</a></li>
+        </ul>
+        <a href="#appuntamento" class="btn btn-primary btn-sm">Prenota un appuntamento</a>
+      </nav>
+
+      <button class="nav-toggle" id="nav-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Apri il menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ CONTATTI ============ -->
+    <section class="contact contact-page" id="contatti">
+      <div class="container contact-grid">
+        <div class="contact-copy reveal">
+          <p class="eyebrow">Costruiamo il tuo ponte</p>
+          <h1>Raccontami cosa vuoi realizzare.</h1>
+          <p>Compila il modulo e inviamelo su WhatsApp: non ricevo chiamate, ma rispondo volentieri ai messaggi. Ti scrivo entro 48 ore, senza nessun impegno, per capire insieme se posso aiutarti.</p>
+          <p>Puoi anche <strong>prenotare un appuntamento</strong>: con me, direttamente con il professionista, oppure tutti insieme per parlarne a tre.</p>
+        </div>
+
+        <form class="contact-form reveal" id="preventivi" novalidate>
+          <div class="role-switch" role="radiogroup" aria-label="Chi sei?">
+            <label><input type="radio" name="ruolo" value="cliente" checked /><span>Cerco un talento</span></label>
+            <label><input type="radio" name="ruolo" value="talento" /><span>Sono un talento</span></label>
+          </div>
+
+          <!-- Prenotazione appuntamento (solo per chi cerca un talento) -->
+          <div class="appointment" id="appuntamento">
+            <p class="appt-title">📅 Prenota un appuntamento: con chi vuoi parlare?</p>
+            <div class="appt-options" role="radiogroup" aria-label="Con chi vuoi l'appuntamento?">
+              <label class="appt-option">
+                <input type="radio" name="appuntamento" value="Con Giulia" checked />
+                <span>
+                  <strong>👋 Con me</strong>
+                  <small>Ti ascolto, capisco il progetto e ti consiglio la strada giusta.</small>
+                </span>
+              </label>
+              <label class="appt-option">
+                <input type="radio" name="appuntamento" value="Con il professionista" />
+                <span>
+                  <strong>🎨 Con il professionista</strong>
+                  <small>Fisso io l’appuntamento e voi parlate direttamente.</small>
+                </span>
+              </label>
+              <label class="appt-option">
+                <input type="radio" name="appuntamento" value="Tutti insieme (Giulia + professionista)" />
+                <span>
+                  <strong>🤝 Tutti insieme</strong>
+                  <small>Io, te e il professionista: ne parliamo insieme.</small>
+                </span>
+              </label>
+            </div>
+
+            <p class="appt-note" id="appt-note" hidden>Giorno e orario li concordo io con il professionista: ti scrivo su WhatsApp con le sue disponibilità.</p>
+
+            <div class="appt-when" id="appt-when">
+            <div class="field-row">
+              <div class="field">
+                <label for="giorno">Giorno preferito</label>
+                <input type="date" id="giorno" name="giorno" />
+                <span class="error-msg" id="giorno-error" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="orario">Orario</label>
+                <select id="orario" name="orario" disabled>
+                  <option value="">Scegli prima il giorno</option>
+                </select>
+              </div>
+            </div>
+
+            <details class="hours">
+              <summary>🕘 I miei orari per gli appuntamenti</summary>
+              <ul>
+                <li><span>Lunedì</span><span>9:00 – 18:00</span></li>
+                <li><span>Martedì – Venerdì</span><span>8:00 – 13:00 · 18:00 – 19:00</span></li>
+                <li class="hours-msg"><span>Martedì – Venerdì pomeriggio</span><span>15:00 – 18:00 rispondo solo a messaggi ed email</span></li>
+                <li><span>Sabato</span><span>9:00 – 12:00</span></li>
+                <li><span>Domenica</span><span>Chiuso</span></li>
+              </ul>
+              <p class="hours-email">📩 Email: <a href="mailto:salvatorisocial10@icloud.com">salvatorisocial10@icloud.com</a></p>
+            </details>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="nome">Nome e cognome *</label>
+            <input type="text" id="nome" name="nome" autocomplete="name" required />
+            <span class="error-msg" aria-live="polite"></span>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="email">Email *</label>
+              <input type="email" id="email" name="email" autocomplete="email" required />
+              <span class="error-msg" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="azienda">Azienda / attività</label>
+              <input type="text" id="azienda" name="azienda" autocomplete="organization" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="servizio">Di cosa hai bisogno? *</label>
+            <select id="servizio" name="servizio" required>
+              <option value="">Seleziona un’area</option>
+              <option>Siti Web su Misura</option>
+              <option>Social Media &amp; Contenuti</option>
+              <option>Entrambi</option>
+              <option>Non lo so ancora, consigliami tu</option>
+            </select>
+            <span class="error-msg" aria-live="polite"></span>
+          </div>
+
+          <div class="field">
+            <label for="messaggio">Raccontami il progetto *</label>
+            <textarea id="messaggio" name="messaggio" rows="4" placeholder="Obiettivi, tempistiche, budget indicativo…" required></textarea>
+            <span class="error-msg" aria-live="polite"></span>
+          </div>
+
+          <label class="privacy">
+            <input type="checkbox" id="privacy" name="privacy" required />
+            <span>Ho letto l’<a href="../privacy/index.html" target="_blank">informativa privacy</a> e acconsento al trattamento dei dati per essere ricontattato/a. *</span>
+          </label>
+          <span class="error-msg error-privacy" aria-live="polite"></span>
+
+          <button type="submit" class="btn btn-whatsapp btn-block">
+            <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.2 8.2 0 0 1 5.83 2.42 8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.22-8.24 8.22Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.1-.23-.16-.48-.29Z"/></svg>
+            Invia su WhatsApp
+          </button>
+          <p class="wa-note">Si aprirà WhatsApp con il tuo messaggio già scritto: ti basta premere invio.</p>
+          <p class="form-success" id="form-success" role="status" hidden>Perfetto! Se WhatsApp non si è aperto, <a href="https://wa.me/393520735011" target="_blank" rel="noopener">clicca qui</a> o scrivimi al +39 352 073 5011.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="../index.html" class="logo logo--light">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M8 44 Q32 12 56 44" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+            <path d="M8 44h48" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+          </svg>
+          <span class="logo-text"><span>Social<span class="dot">.</span>Giulia</span> <small>Ponte Creativo</small></span>
+        </a>
+        <p class="footer-tag">Connetto aziende e professionisti con i migliori talenti digitali del territorio.</p>
+        <ul class="footer-social" aria-label="Seguimi e contattami">
+          <li><a href="https://wa.me/393520735011" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2Zm4.52 11.99c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.1-.23-.16-.48-.29Z"/></svg>
+          </a></li>
+          <li><a href="https://www.instagram.com/social.giulia_/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>
+          </a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61592822863955" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.87.25-1.46 1.5-1.46h1.6V4.46A21 21 0 0 0 14.27 4.3c-2.3 0-3.87 1.4-3.87 3.97v2.23H7.8v3h2.6V21h3.1Z"/></svg>
+          </a></li>
+          <li><a href="mailto:salvatorisocial10@icloud.com" aria-label="Email: salvatorisocial10@icloud.com" title="salvatorisocial10@icloud.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11Zm0 .5 9 6 9-6"/></svg>
+          </a></li>
+        </ul>
+      </div>
+      <nav aria-label="Link del footer">
+        <ul class="footer-links">
+          <li><a href="../index.html#servizi">Servizi</a></li>
+          <li><a href="../index.html#metodo">Come funziona</a></li>
+          <li><a href="../index.html#talenti">Entra nella rete</a></li>
+          <li><a href="index.html">Contatti</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year"></span> Social.Giulia – Ponte Creativo</p>
+      <p><a href="../privacy/index.html">Privacy</a> · <a href="../cookie/index.html">Cookie</a></p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

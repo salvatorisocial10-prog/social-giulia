@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social.Giulia – Ponte Creativo | Il talento digitale giusto, senza cercarlo</title>
+  <meta name="description" content="Social.Giulia – Ponte Creativo collega aziende e professionisti con web designer, sviluppatori e creativi digitali selezionati del territorio. Un solo punto di riferimento, il talento giusto per il tuo progetto." />
+  <meta property="og:title" content="Social.Giulia – Ponte Creativo" />
+  <meta property="og:description" content="Il ponte tra la tua idea e il talento digitale giusto." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#1F2A44" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F2A44'/%3E%3Cpath d='M10 44 Q32 14 54 44' fill='none' stroke='%23F26B4F' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M10 44h44' stroke='%23FBF6EF' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Vai al contenuto</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="logo" aria-label="Social.Giulia – Ponte Creativo, torna all'inizio">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M8 44 Q32 12 56 44" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+          <path d="M8 44h48" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+          <path d="M20 44V34M32 44V26M44 44V34" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+        </svg>
+        <span class="logo-text"><span>Social<span class="dot">.</span>Giulia</span> <small>Ponte Creativo</small></span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navigazione principale">
+        <ul>
+          <li><a href="#chi-sono">Chi sono</a></li>
+          <li><a href="#servizi">Servizi</a></li>
+          <li><a href="preventivi/index.html">Preventivi</a></li>
+          <li><a href="contatti/index.html">Contatti</a></li>
+        </ul>
+        <a href="contatti/index.html#appuntamento" class="btn btn-primary btn-sm">Prenota un appuntamento</a>
+      </nav>
+
+      <button class="nav-toggle" id="nav-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Apri il menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal">Matchmaking creativo · Aziende &amp; professionisti</p>
+          <h1 class="reveal">Il ponte tra la tua idea e il <em>talento giusto</em> per realizzarla.</h1>
+          <p class="lead reveal">Smetti di cercare tra mille profili e preventivi incomprensibili. Ascolto il tuo progetto, scelgo per te i migliori talenti digitali del territorio e ti accompagno fino al risultato.</p>
+          <div class="hero-cta reveal">
+            <a href="contatti/index.html" class="btn btn-primary">Raccontami il tuo progetto <span aria-hidden="true">→</span></a>
+            <a href="#metodo" class="btn btn-ghost">Scopri come funziona</a>
+          </div>
+          <ul class="hero-proof reveal" aria-label="I punti di forza">
+            <li><strong>1</strong> referente unico</li>
+            <li><strong>0</strong> costi di selezione per te</li>
+            <li><strong>100%</strong> talenti verificati</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual reveal" aria-hidden="true">
+          <svg viewBox="0 0 480 420" class="bridge-svg">
+            <defs>
+              <linearGradient id="arc" x1="0" x2="1">
+                <stop offset="0" stop-color="var(--coral)"/>
+                <stop offset="1" stop-color="var(--sun)"/>
+              </linearGradient>
+            </defs>
+            <!-- water lines -->
+            <g class="water" stroke="var(--ink-soft)" stroke-linecap="round" opacity=".18" stroke-width="3">
+              <path d="M40 360h90M170 360h140M350 360h90"/>
+              <path d="M80 385h60M200 385h80M330 385h70"/>
+            </g>
+            <!-- deck -->
+            <path d="M60 300h360" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/>
+            <!-- arch -->
+            <path class="arch" d="M60 300 Q240 70 420 300" fill="none" stroke="url(#arc)" stroke-width="12" stroke-linecap="round"/>
+            <!-- hangers -->
+            <g stroke="var(--ink)" stroke-width="3" stroke-linecap="round" opacity=".35">
+              <path d="M120 300v-58M180 300v-98M240 300v-112M300 300v-98M360 300v-58"/>
+            </g>
+            <!-- left bank: client -->
+            <g class="node node-left">
+              <circle cx="60" cy="300" r="40" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/>
+              <path d="M44 312v-20h32v20M52 292v-10h16v10" fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round"/>
+            </g>
+            <!-- right bank: talent -->
+            <g class="node node-right">
+              <circle cx="420" cy="300" r="40" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/>
+              <path d="M406 292l-8 8 8 8M434 292l8 8-8 8M424 288l-8 24" fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <!-- center keystone: Giulia -->
+            <g class="node node-center">
+              <circle cx="240" cy="186" r="30" fill="var(--coral)"/>
+              <path d="M228 186l8 8 16-16" fill="none" stroke="var(--paper)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <!-- travelling spark -->
+            <circle class="spark" r="7" fill="var(--sun)"/>
+          </svg>
+
+          <div class="float-card card-a">
+            <span class="fc-dot dot-coral"></span>
+            <div><strong>La tua azienda</strong><small>“Ci serve un sito nuovo”</small></div>
+          </div>
+          <div class="float-card card-b">
+            <span class="fc-dot dot-sun"></span>
+            <div><strong>Match trovato</strong><small>Web designer · 3 progetti affini</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CHI SONO ============ -->
+    <section class="why" id="chi-sono">
+      <div class="container why-grid">
+        <div class="why-intro reveal">
+          <p class="eyebrow">Chi sono</p>
+          <h2>Piacere, io sono <span class="nowrap"><em>Giulia!</em> <span class="wave" aria-hidden="true">👋</span></span></h2>
+          <p>Finalmente posso presentarmi ufficialmente: sono la fondatrice di <strong>Social Giulia</strong>. ❤️</p>
+          <p>Questo progetto nasce dall’unione di tre esperienze che mi hanno formata.</p>
+          <p class="why-goal why-after"><strong>Il mio obiettivo?</strong> Mettere in contatto te con i professionisti ideali e gestire io l’appuntamento, così voi potete parlare direttamente. ✨</p>
+          <p class="why-after">Se vuoi scoprire di più, seguimi e resta qui!</p>
+          <div class="why-actions why-after">
+            <a href="contatti/index.html" class="btn btn-primary">Parliamone</a>
+            <span class="location">📍 Marche</span>
+          </div>
+        </div>
+
+        <ul class="why-list" aria-label="Le tre esperienze che mi hanno formata">
+          <li class="why-item reveal">
+            <span class="why-emoji" aria-hidden="true">🏫</span>
+            <div>
+              <h3>Il Servizio Civile</h3>
+              <p>Mi ha insegnato senso del dovere, organizzazione e ascolto della comunità.</p>
+            </div>
+          </li>
+          <li class="why-item reveal">
+            <span class="why-emoji" aria-hidden="true">📊</span>
+            <div>
+              <h3>Il corso di marketing e il tirocinio</h3>
+              <p>La teoria e la pratica sul campo per la comunicazione online.</p>
+            </div>
+          </li>
+          <li class="why-item reveal">
+            <span class="why-emoji" aria-hidden="true">🥰</span>
+            <div>
+              <h3>L’esperienza da Frolla</h3>
+              <p>Il microbiscottificio inclusivo marchigiano, che mi ha insegnato empatia, accoglienza e quanto sia importante far sentire le persone a proprio agio.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ COS'È ============ -->
+    <section class="about" id="cosa-faccio">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Cosa faccio</p>
+          <h2>Cos’è <em>Social Giulia?</em> 🤔</h2>
+          <p class="section-lead">È un ponte tra le aziende delle Marche e una rete selezionata di liberi professionisti del mondo digitale. 🌉</p>
+          <p class="about-note">Non ho dipendenti fissi: collaboro con <strong>fotografi, videomaker ed esperti di social media</strong> che coinvolgo in base alle esigenze di ogni progetto.</p>
+        </header>
+
+        <div class="about-grid">
+          <article class="about-card reveal">
+            <span class="about-emoji" aria-hidden="true">🏢</span>
+            <h3>Per le aziende</h3>
+            <p>Trovo il professionista giusto e gestisco tutto il processo, così non devi coordinare più persone.</p>
+          </article>
+          <article class="about-card about-card--alt reveal">
+            <span class="about-emoji" aria-hidden="true">🎨</span>
+            <h3>Per i creativi</h3>
+            <p>Ti occupi solo della tua arte, senza cercare clienti e senza burocrazia.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVIZI ============ -->
+    <section class="services" id="servizi">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Le due macro-aree</p>
+          <h2>Due strade, un solo punto di riferimento.</h2>
+          <p class="section-lead">Seleziono talenti verticali su ciò che conta davvero per farti crescere online.</p>
+        </header>
+
+        <div class="service-grid">
+          <article class="service-card reveal">
+            <div class="service-top">
+              <span class="service-num">01</span>
+              <svg class="service-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M5 17h38M17 43h14M24 37v6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="11" cy="13" r="1.6" fill="currentColor"/><circle cx="16" cy="13" r="1.6" fill="currentColor"/></svg>
+            </div>
+            <h3>Siti Web su Misura</h3>
+            <p>Ti metto in contatto con <strong>web designer e sviluppatori selezionati</strong> per realizzare siti moderni, veloci e cuciti sulle tue esigenze. Niente template uguali per tutti: un progetto pensato per il tuo business.</p>
+            <ul class="check-list">
+              <li>Siti vetrina e portfolio professionali</li>
+              <li>E-commerce e cataloghi online</li>
+              <li>Landing page orientate alla conversione</li>
+              <li>Restyling, velocità e ottimizzazione SEO di base</li>
+            </ul>
+            <a href="contatti/index.html?servizio=siti" class="text-link">Contattami <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="service-card service-card--alt reveal">
+            <div class="service-top">
+              <span class="service-num">02</span>
+              <svg class="service-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="4" width="24" height="40" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 38h8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M24 26.5l-4.6-4.4a3 3 0 0 1 4.6-3.7 3 3 0 0 1 4.6 3.7z" fill="currentColor"/></svg>
+            </div>
+            <h3>Social Media &amp; Contenuti</h3>
+            <p>Ti affianco <strong>social media manager, content creator, grafici e videomaker</strong> del territorio per dare al tuo brand una voce riconoscibile e una presenza costante sui canali che contano.</p>
+            <ul class="check-list">
+              <li>Gestione e strategia dei profili social</li>
+              <li>Foto, video e reel per il tuo brand</li>
+              <li>Grafica, identità visiva e piano editoriale</li>
+              <li>Campagne advertising su Meta e Google</li>
+            </ul>
+            <a href="contatti/index.html?servizio=social" class="text-link">Contattami <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RECENSIONI ============ -->
+    <!-- Le recensioni si aggiungono nel file recensioni.js -->
+    <section class="reviews" id="recensioni">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Recensioni</p>
+          <h2>Cosa dicono dei servizi e dei professionisti.</h2>
+          <p class="section-lead">Le opinioni di chi ha già attraversato il ponte: clienti che ho messo in contatto con i professionisti della mia rete.</p>
+        </header>
+
+        <div class="reviews-summary reveal" id="reviews-summary" hidden></div>
+        <div class="reviews-grid" id="reviews-grid"></div>
+
+        <div class="reviews-empty reveal" id="reviews-empty" hidden>
+          <span class="reviews-empty-icon" aria-hidden="true">⭐</span>
+          <h3>Le prime recensioni stanno arrivando!</h3>
+          <p>Social Giulia è appena nato: qui troverai presto le esperienze dei clienti e i lavori realizzati dai professionisti della rete.</p>
+        </div>
+
+        <div class="reviews-cta reveal">
+          <p>Hai lavorato con me o con un professionista della rete?</p>
+          <a class="btn btn-ghost" href="https://wa.me/393520735011?text=Ciao%20Giulia!%20Ecco%20la%20mia%20recensione%3A%0A%0AServizio%3A%20%0AProfessionista%3A%20%0AStelle%20(1-5)%3A%20%0ACommento%3A%20%0A%0AAcconsento%20a%20pubblicarla%20sul%20sito%20con%20nome%20e%20iniziale%20del%20cognome." target="_blank" rel="noopener">⭐ Lascia la tua recensione</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COME FUNZIONA ============ -->
+    <section class="method" id="metodo">
+      <div class="container">
+        <header class="section-head section-head--light reveal">
+          <p class="eyebrow">🤝 Come funziona?</p>
+          <h2>Tre passi, e il professionista giusto è tuo.</h2>
+        </header>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-num">1</span>
+            <h3>Mi dici di cosa hai bisogno</h3>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">2</span>
+            <h3>Contatto il professionista e fisso l’appuntamento</h3>
+          </li>
+          <li class="step reveal">
+            <span class="step-num">3</span>
+            <h3>Voi vi parlate direttamente e io seguo tutto il flusso di lavoro</h3>
+          </li>
+        </ol>
+
+        <div class="method-cta reveal">
+          <p>Ti serve un professionista?</p>
+          <a href="contatti/index.html" class="btn btn-primary">Parliamone <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROBLEMA ============ -->
+    <section class="problem">
+      <div class="container narrow">
+        <h2 class="reveal">Trovare il professionista giusto <span class="nowrap">non dovrebbe</span> essere un secondo lavoro.</h2>
+        <div class="problem-grid">
+          <div class="problem-item reveal">
+            <span class="p-icon" aria-hidden="true">⌕</span>
+            <h3>Troppa scelta, poca chiarezza</h3>
+            <p>Portali, gruppi, passaparola: centinaia di profili e nessun modo semplice per capire chi è davvero adatto a te.</p>
+          </div>
+          <div class="problem-item reveal">
+            <span class="p-icon" aria-hidden="true">€</span>
+            <h3>Preventivi che non si confrontano</h3>
+            <p>Ognuno propone cose diverse, con parole diverse. Alla fine scegli il prezzo, non la soluzione.</p>
+          </div>
+          <div class="problem-item reveal">
+            <span class="p-icon" aria-hidden="true">⧗</span>
+            <h3>Tempo perso e progetti a metà</h3>
+            <p>Un match sbagliato costa mesi. E un sito o una strategia lasciati a metà costano ancora di più.</p>
+          </div>
+        </div>
+        <p class="problem-answer reveal">Ecco perché esiste <strong>Ponte Creativo</strong>: tu porti l’obiettivo, io porto le persone giuste.</p>
+      </div>
+    </section>
+
+    <!-- ============ TALENTI ============ -->
+    <section class="talents" id="talenti">
+      <div class="container talents-inner reveal">
+        <div>
+          <p class="eyebrow">Per i creativi digitali</p>
+          <h2>Sei un web designer, sviluppatore o creator?</h2>
+          <p>Entra nella rete di Ponte Creativo: ricevi richieste in linea con le tue competenze, da clienti già qualificati che sanno cosa vogliono. Tu pensi a creare, io penso a farti incontrare i progetti giusti.</p>
+        </div>
+        <a href="contatti/index.html?ruolo=talento" class="btn btn-light">Candidati alla rete <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="faq" id="faq">
+      <div class="container narrow">
+        <header class="section-head reveal">
+          <p class="eyebrow">Domande frequenti</p>
+          <h2>Tutto quello che vorresti sapere.</h2>
+        </header>
+
+        <div class="faq-list">
+          <details class="faq-item reveal">
+            <summary>Quanto costa il servizio di matchmaking?</summary>
+            <div class="faq-body"><p>Il primo contatto su WhatsApp è sempre gratuito e senza impegno. Le condizioni del servizio vengono definite in modo trasparente prima di iniziare, in base al tipo di progetto: nessuna sorpresa.</p></div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Con chi firmo il contratto?</summary>
+            <div class="faq-body"><p>Lavori direttamente con il professionista scelto, che ti fattura il suo lavoro. Io resto al tuo fianco come punto di riferimento per tutta la durata del progetto.</p></div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>In quanto tempo ricevo le proposte?</summary>
+            <div class="faq-body"><p>Di solito entro pochi giorni lavorativi dal tuo primo messaggio ti presento i profili più adatti, con portfolio e una prima indicazione di tempi e costi.</p></div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>E se il professionista non mi convince?</summary>
+            <div class="faq-body"><p>Nessun problema: non sei obbligato ad accettare. Analizziamo insieme cosa non ha funzionato e ti propongo un’alternativa più in linea con le tue aspettative.</p></div>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Lavori solo con aziende o anche con liberi professionisti?</summary>
+            <div class="faq-body"><p>Con entrambi! Piccole e medie imprese, attività locali, studi professionali, freelance e startup: se hai un progetto digitale, c’è un talento giusto per te.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="#top" class="logo logo--light">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <path d="M8 44 Q32 12 56 44" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+            <path d="M8 44h48" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+          </svg>
+          <span class="logo-text"><span>Social<span class="dot">.</span>Giulia</span> <small>Ponte Creativo</small></span>
+        </a>
+        <p class="footer-tag">Connetto aziende e professionisti con i migliori talenti digitali del territorio.</p>
+        <ul class="footer-social" aria-label="Seguimi e contattami">
+          <li><a href="https://wa.me/393520735011" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2Zm4.52 11.99c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.1-.23-.16-.48-.29Z"/></svg>
+          </a></li>
+          <li><a href="https://www.instagram.com/social.giulia_/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>
+          </a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61592822863955" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.87.25-1.46 1.5-1.46h1.6V4.46A21 21 0 0 0 14.27 4.3c-2.3 0-3.87 1.4-3.87 3.97v2.23H7.8v3h2.6V21h3.1Z"/></svg>
+          </a></li>
+          <li><a href="mailto:salvatorisocial10@icloud.com" aria-label="Email: salvatorisocial10@icloud.com" title="salvatorisocial10@icloud.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11Zm0 .5 9 6 9-6"/></svg>
+          </a></li>
+        </ul>
+      </div>
+      <nav aria-label="Link del footer">
+        <ul class="footer-links">
+          <li><a href="#servizi">Servizi</a></li>
+          <li><a href="#metodo">Come funziona</a></li>
+          <li><a href="#talenti">Entra nella rete</a></li>
+          <li><a href="contatti/index.html">Contatti</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year"></span> Social.Giulia – Ponte Creativo</p>
+      <p><a href="privacy/index.html">Privacy</a> · <a href="cookie/index.html">Cookie</a></p>
+    </div>
+  </footer>
+
+  <!-- ============ PULSANTI CONTATTO FISSI ============ -->
+  <div class="float-contact" aria-label="Contattami">
+    <a class="fc-btn fc-whatsapp" href="https://wa.me/393520735011?text=Ciao%20Giulia!%20" target="_blank" rel="noopener" aria-label="Scrivimi su WhatsApp">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2Zm4.52 11.99c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.1-.23-.16-.48-.29Z"/></svg>
+      <span>WhatsApp</span>
+    </a>
+    <a class="fc-btn fc-email" href="mailto:salvatorisocial10@icloud.com?subject=Richiesta%20dal%20sito%20Social.Giulia" aria-label="Scrivimi un'email a salvatorisocial10@icloud.com">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11Zm0 .5 9 6 9-6"/></svg>
+      <span>Email</span>
+    </a>
+  </div>
+
+  <script src="recensioni.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

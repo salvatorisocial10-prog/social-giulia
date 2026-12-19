@@ -136,7 +136,8 @@ section { padding-block: clamp(72px, 10vw, 128px); }
 .header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 
 .logo { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--ink); }
-.logo-mark { width: 38px; height: 38px; color: var(--coral); flex-shrink: 0; }
+.logo-mark { height: 44px; width: auto; flex-shrink: 0; }
+.site-footer .logo-mark { height: 48px; }
 .logo-text { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; line-height: 1; display: flex; flex-direction: column; }
 .logo-text .dot { color: var(--coral); }
 .logo-text small { font-family: var(--font-body); font-size: .68rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: .3rem; }

@@ -19,7 +19,7 @@
   window.addEventListener('scroll', onScroll, { passive: true });
 
   /* ---------- Icone WhatsApp/Email: nascoste mentre si scorre (solo telefono, via CSS) ---------- */
-  const floatContact = document.querySelector('.float-contact');
+  const floatContact = document.querySelector('.floating-contacts');
   if (floatContact) {
     let idle;
     window.addEventListener('scroll', () => {

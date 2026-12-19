@@ -537,38 +537,38 @@ mark.todo { background: #FFE58A; color: var(--ink); padding: 0 .3em; border-radi
 
 /* ---------- Pulsanti contatto fissi (WhatsApp + Email) ---------- */
 /* solo icone tonde e piccole, nell'angolo: non coprono il contenuto */
-.float-contact {
+.floating-contacts {
   position: fixed; right: 14px; bottom: 14px; z-index: 60;
   display: flex; flex-direction: column; align-items: center; gap: .5rem;
 }
-.fc-btn {
+.contact-btn {
   display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
   text-decoration: none;
   box-shadow: 0 8px 20px -8px rgba(59, 40, 30, .5);
   transition: transform .25s var(--ease), box-shadow .25s, background .25s;
   animation: fc-in .6s 1.2s var(--ease) both;
 }
-.fc-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.fc-btn svg { width: 22px; height: 22px; }
-.fc-btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 12px 24px -8px rgba(59, 40, 30, .6); }
-.fc-whatsapp { background: #25D366; color: #0B3B1E; }
-.fc-whatsapp:hover { background: #1EBE5A; }
-.fc-email { background: var(--coral); color: var(--white); animation-delay: 1.35s; }
-.fc-email:hover { background: var(--coral-dark); }
+
+.contact-btn svg { flex-shrink: 0; }
+.contact-btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 12px 24px -8px rgba(59, 40, 30, .6); }
+.contact-btn.btn-whatsapp { background: #25D366; color: #FFFFFF; box-shadow: 0 8px 20px -8px rgba(59, 40, 30, .5); }
+.contact-btn.btn-whatsapp:hover { background: #1EBE5A; transform: translateY(-3px) scale(1.05); }
+.contact-btn.btn-email { background: var(--coral); color: var(--white); animation-delay: 1.35s; }
+.contact-btn.btn-email:hover { background: var(--coral-dark); }
 
 /* spazio in fondo al footer, così i pulsanti fissi non coprono i link */
-body:has(.float-contact) .footer-bottom { padding-right: 64px; }
+body:has(.floating-contacts) .footer-bottom { padding-right: 64px; }
 /* telefono: le card occupano tutta la larghezza, quindi mentre si scorre le icone si nascondono */
 @media (max-width: 900px) {
-  .float-contact { transition: opacity .3s, transform .3s var(--ease); }
-  .float-contact.is-scrolling { opacity: 0; transform: translateX(80px); pointer-events: none; }
+  .floating-contacts { transition: opacity .3s, transform .3s var(--ease); }
+  .floating-contacts.is-scrolling { opacity: 0; transform: translateX(80px); pointer-events: none; }
 }
 /* schermi medi: il contenuto arriva vicino al bordo, lascio spazio alle icone a destra */
 @media (min-width: 901px) and (max-width: 1279px) {
-  body:has(.float-contact) main .container { padding-right: 76px; }
+  body:has(.floating-contacts) main .container { padding-right: 76px; }
 }
 @media (max-width: 560px) {
-  body:has(.float-contact) .footer-bottom { padding-right: 16px; padding-bottom: 100px; }
+  body:has(.floating-contacts) .footer-bottom { padding-right: 16px; padding-bottom: 100px; }
 }
 @keyframes fc-in { from { opacity: 0; transform: translateY(16px) scale(.9); } to { opacity: 1; transform: none; } }
 
@@ -632,7 +632,7 @@ body:has(.float-contact) .footer-bottom { padding-right: 64px; }
   .card-a { top: -2%; }
   .field-row { grid-template-columns: 1fr; }
   /* su telefono: solo icone tonde */
-  .float-contact { right: 10px; bottom: 10px; }
+  .floating-contacts { right: 10px; bottom: 10px; }
   .role-switch span { font-size: .85rem; }
   .talents-inner { max-width: calc(100% - 32px); }
   .talents .btn { width: 100%; }

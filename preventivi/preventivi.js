@@ -128,7 +128,7 @@
 
     if (areas.has('sito')) {
       if (one('pagine')) r.push(`• Sito: ${one('pagine')}`);
-      if (checked('hai-gia').length) r.push(`• Ho già: ${checked('hai-gia').join(', ')}`);
+      if (checked('hai-gia').length) r.push(`• Mi serve: ${checked('hai-gia').join(', ')}`);
     }
     if (areas.has('social')) {
       if (checked('canali').length) r.push(`• Canali: ${checked('canali').join(', ')}`);

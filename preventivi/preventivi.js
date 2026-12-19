@@ -8,6 +8,17 @@
 
   const WHATSAPP = '393520735011'; // numero in formato internazionale, solo cifre
 
+  /* Pulisce il testo del preventivo prima di aprirlo su WhatsApp:
+     toglie i caratteri non riconosciuti (il simbolo \uFFFD), le emoji e gli spazi in eccesso */
+  function pulisciPreventivo(testo) {
+    return testo
+      .replace(/\uFFFD/g, '') // rimuove il carattere non riconosciuto
+      .replace(/[\p{Extended_Pictographic}\uFE0F]/gu, '') // rimuove emoji
+      .replace(/[ \t]{2,}/g, ' ') // compatta spazi doppi
+      .replace(/^[ \t]+|[ \t]+$/gm, '') // toglie gli spazi rimasti a inizio e fine riga dove c'era un'emoji
+      .trim();
+  }
+
   const form = document.getElementById('quote-form');
   if (!form) return;
 
@@ -110,7 +121,7 @@
 
     const areas = new Set([...form.querySelectorAll('input[name="servizi"]:checked')].map((s) => s.dataset.area));
     const r = ['Ciao Giulia! Vorrei un preventivo 📋', ''];
-    r.push(`👤 ${val('q-nome')}${val('q-azienda') ? ` – ${val('q-azienda')}` : ''}${val('q-citta') ? ` (${val('q-citta')})` : ''}`);
+    r.push(`Nome: ${val('q-nome')}${val('q-azienda') ? ` – ${val('q-azienda')}` : ''}${val('q-citta') ? ` (${val('q-citta')})` : ''}`);
     r.push(`Tipo: ${one('tipo')}`);
     r.push('', `🛠 Servizi: ${checked('servizi').join(', ')}`);
 
@@ -124,10 +135,10 @@
     }
 
     r.push('', `📅 Tempi: ${one('tempi')}`);
-    if (val('q-sito')) r.push(`🔗 ${val('q-sito')}`);
+    if (val('q-sito')) r.push(`Sito o profilo: ${val('q-sito')}`);
     if (val('q-note')) r.push('', val('q-note'));
 
-    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(r.join('\n'))}`, '_blank', 'noopener');
+    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(pulisciPreventivo(r.join('\n')))}`, '_blank', 'noopener');
     success.hidden = false;
   });
 })();

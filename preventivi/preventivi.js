@@ -31,7 +31,7 @@
   }
 
   /* ---------- Aggiornamento riepilogo ---------- */
-  const required = ['tipo', 'servizi', 'budget', 'tempi'];
+  const required = ['tipo', 'servizi', 'tempi'];
 
   function update() {
     const servizi = form.querySelectorAll('input[name="servizi"]:checked');
@@ -42,7 +42,6 @@
     const sum = {
       tipo: one('tipo'),
       servizi: checked('servizi').join(', '),
-      budget: one('budget'),
       tempi: one('tempi'),
     };
     Object.entries(sum).forEach(([k, v]) => {
@@ -85,7 +84,6 @@
   const errors = {
     tipo: 'Scegli un’opzione.',
     servizi: 'Scegli almeno un servizio.',
-    budget: 'Indica un budget, anche “Non lo so ancora”.',
     tempi: 'Indica le tempistiche.',
   };
 
@@ -125,7 +123,7 @@
       if (one('frequenza')) r.push(`• ${one('frequenza')}`);
     }
 
-    r.push('', `💶 Budget: ${one('budget')}`, `📅 Tempi: ${one('tempi')}`);
+    r.push('', `📅 Tempi: ${one('tempi')}`);
     if (val('q-sito')) r.push(`🔗 ${val('q-sito')}`);
     if (val('q-note')) r.push('', val('q-note'));
 

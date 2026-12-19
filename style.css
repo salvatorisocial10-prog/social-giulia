@@ -592,7 +592,7 @@ body:has(.float-contact) .footer-bottom { padding-right: 64px; }
     flex-direction: column; align-items: stretch; gap: 1.5rem;
     background: var(--paper); padding: 1.5rem 24px 2rem;
     border-bottom: 1px solid var(--line); box-shadow: 0 20px 30px -20px rgba(59, 40, 30, .3);
-    transform: translateY(-110%); visibility: hidden; transition: transform .35s var(--ease), visibility .35s;
+    transform: translateY(calc(-100% - var(--header-h) - 20px)); visibility: hidden; transition: transform .35s var(--ease), visibility .35s;
   }
   .main-nav.open { transform: none; visibility: visible; }
   .main-nav ul { flex-direction: column; gap: 0; }
@@ -653,3 +653,6 @@ body:has(.float-contact) .footer-bottom { padding-right: 64px; }
 .service-card--alt .check-list li::before { background-color: var(--brown-muted); }
 .logo--light .logo-mark, .logo--light .logo-text .dot { color: var(--border-soft); }
 .footer-social a[aria-label^="Email"] { background: var(--brown-muted); }
+
+/* Zone servite, sotto il titolo principale */
+.hero-place { margin: -.2rem 0 1.1rem; font-family: var(--font-display); font-size: clamp(1.1rem, 1.8vw, 1.35rem); font-weight: 600; color: var(--brown-primary); }

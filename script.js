@@ -18,6 +18,17 @@
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
+  /* ---------- Icone WhatsApp/Email: nascoste mentre si scorre (solo telefono, via CSS) ---------- */
+  const floatContact = document.querySelector('.float-contact');
+  if (floatContact) {
+    let idle;
+    window.addEventListener('scroll', () => {
+      floatContact.classList.add('is-scrolling');
+      clearTimeout(idle);
+      idle = setTimeout(() => floatContact.classList.remove('is-scrolling'), 900);
+    }, { passive: true });
+  }
+
   /* ---------- Menu mobile ---------- */
   const toggle = document.getElementById('nav-toggle');
   const nav = document.getElementById('main-nav');

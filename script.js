@@ -85,62 +85,6 @@
     });
   });
 
-  /* ---------- Recensioni (dati in recensioni.js) ---------- */
-  const reviewsGrid = document.getElementById('reviews-grid');
-  if (reviewsGrid) {
-    const list = (window.RECENSIONI || []).filter((r) => r && r.nome && r.testo);
-    const empty = document.getElementById('reviews-empty');
-    const summary = document.getElementById('reviews-summary');
-    const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
-    const stars = (n) => '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n);
-
-    if (!list.length) {
-      empty.hidden = false;
-    } else {
-      // media e numero di recensioni
-      const media = list.reduce((s, r) => s + Math.min(5, Math.max(1, +r.stelle || 5)), 0) / list.length;
-      summary.hidden = false;
-      summary.append(
-        el('span', 'rs-stars', stars(Math.round(media))),
-        el('strong', '', media.toFixed(1).replace('.', ',')),
-        el('span', '', `su 5 · ${list.length} ${list.length === 1 ? 'recensione' : 'recensioni'}`)
-      );
-
-      list.forEach((r) => {
-        const n = Math.min(5, Math.max(1, +r.stelle || 5));
-        const card = el('article', 'review-card reveal visible');
-        const top = el('div', 'review-top');
-        const st = el('span', 'review-stars', stars(n));
-        st.setAttribute('aria-label', `${n} stelle su 5`);
-        top.append(st);
-        if (r.servizio) top.append(el('span', `review-tag${/social/i.test(r.servizio) ? ' review-tag--social' : ''}`, r.servizio));
-        card.append(top, el('blockquote', 'review-text', `“${r.testo}”`));
-
-        if (r.professionista) {
-          const pro = el('p', 'review-pro');
-          pro.append(el('span', '', 'Lavoro realizzato da '), el('strong', '', r.professionista));
-          card.append(pro);
-        }
-        if (r.link && /^https?:\/\//.test(r.link)) {
-          const a = el('a', 'review-link', 'Guarda il lavoro →');
-          a.href = r.link; a.target = '_blank'; a.rel = 'noopener nofollow';
-          card.append(a);
-        }
-
-        const who = el('footer', 'review-author');
-        const avatar = el('span', 'review-avatar', r.nome.trim().charAt(0).toUpperCase());
-        avatar.setAttribute('aria-hidden', 'true');
-        const info = el('div');
-        info.append(el('strong', '', r.nome));
-        const sub = [r.attivita, r.data].filter(Boolean).join(' · ');
-        if (sub) info.append(el('small', '', sub));
-        who.append(avatar, info);
-        card.append(who);
-        reviewsGrid.append(card);
-      });
-    }
-  }
-
   /* ---------- Modulo contatti (solo nella pagina contatti) ---------- */
   const form = document.getElementById('preventivi');
   if (!form) return;

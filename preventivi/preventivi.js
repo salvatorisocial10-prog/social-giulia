@@ -7,6 +7,7 @@
   'use strict';
 
   const WHATSAPP = '393520735011'; // numero in formato internazionale, solo cifre
+  const EMAIL = 'salvatorisocial10@icloud.com';
 
   /* Pulisce il testo del preventivo prima di aprirlo su WhatsApp:
      toglie i caratteri non riconosciuti (il simbolo \uFFFD), le emoji e gli spazi in eccesso */
@@ -138,7 +139,13 @@
     if (val('q-sito')) r.push(`Sito o profilo: ${val('q-sito')}`);
     if (val('q-note')) r.push('', val('q-note'));
 
-    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(pulisciPreventivo(r.join('\n')))}`, '_blank', 'noopener');
+    const testo = pulisciPreventivo(r.join('\n'));
+    if (e.submitter && e.submitter.dataset.canale === 'whatsapp') {
+      window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(testo)}`, '_blank', 'noopener');
+    } else {
+      const oggetto = `Richiesta preventivo – ${val('q-nome')}`;
+      window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(oggetto)}&body=${encodeURIComponent(testo)}`;
+    }
     success.hidden = false;
   });
 })();

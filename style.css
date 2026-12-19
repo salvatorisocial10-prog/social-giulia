@@ -482,6 +482,15 @@ section { padding-block: clamp(72px, 10vw, 128px); }
 .summary-progress span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--coral), var(--sun)); transition: width .4s var(--ease); }
 .summary-hint { margin: 0; font-size: .88rem; color: rgba(250, 247, 242, .7); }
 .summary-card .wa-note { color: rgba(250, 247, 242, .65); margin: 0; }
+.btn-email-quote { background: var(--border-soft); color: var(--brown-dark); box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .5); }
+.btn-email-quote:hover { background: var(--bg-page); transform: translateY(-2px); }
+.btn-wa-small {
+  justify-self: center; display: inline-flex; align-items: center; gap: .45rem;
+  padding: .5rem 1rem; border: 0; border-radius: 999px; background: #25D366; color: #FFFFFF;
+  font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; transition: background .2s, transform .2s;
+}
+.btn-wa-small:hover { background: #1EBE5A; transform: translateY(-1px); }
+.btn-wa-small .wa-icon { width: 16px; height: 16px; }
 .summary-card .form-success { margin: 0; }
 
 /* ---------- Pagine legali (Privacy, Cookie) ---------- */

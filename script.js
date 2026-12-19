@@ -244,6 +244,13 @@
   const success = document.getElementById('form-success');
   // Numero WhatsApp (formato internazionale, solo cifre)
   const WHATSAPP = '393520735011';
+  // Toglie emoji e caratteri non riconosciuti (�) dal messaggio WhatsApp
+  const pulisciMessaggio = (testo) => testo
+    .replace(/\uFFFD/g, '')
+    .replace(/[\p{Extended_Pictographic}\uFE0F]/gu, '')
+    .replace(/[ \t]{2,}/g, ' ')
+    .replace(/^[ \t]+|[ \t]+$/gm, '')
+    .trim();
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -293,7 +300,7 @@
       val('messaggio'),
     ].filter((r) => r !== null);
 
-    const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(righe.join('\n'))}`;
+    const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(pulisciMessaggio(righe.join('\n')))}`;
     window.open(url, '_blank', 'noopener');
     success.hidden = false;
   });

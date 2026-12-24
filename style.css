@@ -180,6 +180,8 @@ section { padding-block: clamp(72px, 10vw, 128px); }
 .arch { stroke-dasharray: 600; stroke-dashoffset: 600; animation: draw 1.8s .3s var(--ease) forwards; }
 .spark { offset-path: path("M50 220Q240 -60 430 220"); animation: travel 5s 2s ease-in-out infinite; opacity: 0; }
 .spark-b { offset-path: path("M430 220Q240 -60 50 220"); }
+.bridge-text { margin: 1.1rem auto 0; max-width: 400px; text-align: center; font-size: .97rem; line-height: 1.5; color: var(--text-body); }
+.bridge-text strong { color: var(--brown-dark); }
 .bridge-ends {
   display: flex; justify-content: space-between; gap: 1rem;
   margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px solid var(--border-soft); line-height: 1.35;

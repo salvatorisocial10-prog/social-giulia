@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261219c" />
+  <link rel="stylesheet" href="style.css?v=20261224" />
 </head>
 <body>
   <a class="skip-link" href="#main">Vai al contenuto</a>
@@ -60,52 +60,36 @@
         </div>
 
         <div class="hero-visual reveal" aria-hidden="true">
-          <svg viewBox="0 0 480 420" class="bridge-svg">
-            <defs>
-              <linearGradient id="arc" x1="0" x2="1">
-                <stop offset="0" stop-color="var(--coral)"/>
-                <stop offset="1" stop-color="var(--sun)"/>
-              </linearGradient>
-            </defs>
-            <!-- water lines -->
-            <g class="water" stroke="var(--ink-soft)" stroke-linecap="round" opacity=".18" stroke-width="3">
-              <path d="M40 360h90M170 360h140M350 360h90"/>
-              <path d="M80 385h60M200 385h80M330 385h70"/>
-            </g>
-            <!-- deck -->
-            <path d="M60 300h360" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/>
-            <!-- arch -->
-            <path class="arch" d="M60 300 Q240 70 420 300" fill="none" stroke="url(#arc)" stroke-width="12" stroke-linecap="round"/>
-            <!-- hangers -->
-            <g stroke="var(--ink)" stroke-width="3" stroke-linecap="round" opacity=".35">
-              <path d="M120 300v-58M180 300v-98M240 300v-112M300 300v-98M360 300v-58"/>
-            </g>
-            <!-- left bank: client -->
-            <g class="node node-left">
-              <circle cx="60" cy="300" r="40" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/>
-              <path d="M44 312v-20h32v20M52 292v-10h16v10" fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round"/>
-            </g>
-            <!-- right bank: talent -->
-            <g class="node node-right">
-              <circle cx="420" cy="300" r="40" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/>
-              <path d="M406 292l-8 8 8 8M434 292l8 8-8 8M424 288l-8 24" fill="none" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </g>
-            <!-- center keystone: Giulia -->
-            <g class="node node-center">
-              <circle cx="240" cy="186" r="30" fill="var(--coral)"/>
-              <path d="M228 186l8 8 16-16" fill="none" stroke="var(--paper)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </g>
-            <!-- travelling spark -->
-            <circle class="spark" r="7" fill="var(--sun)"/>
-          </svg>
-
-          <div class="float-card card-a">
-            <span class="fc-dot dot-coral"></span>
-            <div><strong>La tua azienda</strong><small>“Ci serve un sito nuovo”</small></div>
-          </div>
-          <div class="float-card card-b">
-            <span class="fc-dot dot-sun"></span>
-            <div><strong>Match trovato</strong><small>Web designer · 3 progetti affini</small></div>
+          <div class="bridge-panel">
+            <svg viewBox="0 26 480 260" class="bridge-svg">
+              <defs>
+                <linearGradient id="arc" x1="0" x2="1">
+                  <stop offset="0" stop-color="var(--brown-dark)"/>
+                  <stop offset=".5" stop-color="var(--brown-primary)"/>
+                  <stop offset="1" stop-color="var(--brown-dark)"/>
+                </linearGradient>
+              </defs>
+              <!-- tiranti -->
+              <path d="M88 220v-31.5M126 220v-72M164 220v-100.9M202 220v-118.2M240 220v-124M278 220v-118.2M316 220v-100.9M354 220v-72M392 220v-31.5" stroke="var(--brown-muted)" stroke-width="1.25" opacity=".6"/>
+              <!-- arco -->
+              <path d="M64 220Q240 -28 416 220" fill="none" stroke="var(--brown-muted)" stroke-width="1.5"/>
+              <path class="arch" d="M50 220Q240 -60 430 220" fill="none" stroke="url(#arc)" stroke-width="5"/>
+              <!-- piloni e impalcato -->
+              <path d="M42 226h16v32h-16zM422 226h16v32h-16z" fill="var(--brown-dark)"/>
+              <rect x="12" y="218" width="456" height="8" rx="1.5" fill="var(--brown-dark)"/>
+              <!-- acqua -->
+              <path d="M20 262h440M84 271h312M150 280h180" stroke="var(--border-soft)" stroke-width="1.5" stroke-linecap="round"/>
+              <!-- le due parti che si incontrano al centro -->
+              <circle class="spark" r="4.5" fill="var(--brown-primary)"/>
+              <circle class="spark spark-b" r="4.5" fill="var(--brown-primary)"/>
+              <!-- Social.Giulia al centro -->
+              <circle cx="240" cy="80" r="46" fill="var(--bg-card)" stroke="var(--border-soft)" stroke-width="1.5"/>
+              <image href="img/logo.png" x="209" y="61" width="62" height="38"/>
+            </svg>
+            <div class="bridge-ends">
+              <div><strong>La tua azienda</strong><small>Un progetto da realizzare</small></div>
+              <div><strong>Il professionista</strong><small>Siti web, social e contenuti</small></div>
+            </div>
           </div>
         </div>
       </div>
@@ -396,6 +380,6 @@
     </a>
   </div>
 
-  <script src="script.js?v=20261219c"></script>
+  <script src="script.js?v=20261224"></script>
 </body>
 </html>

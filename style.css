@@ -354,15 +354,30 @@ section { padding-block: clamp(72px, 10vw, 128px); }
 .talents { padding-block: 0 clamp(72px, 10vw, 128px); }
 .talents-inner {
   display: flex; align-items: center; justify-content: space-between; gap: 2rem;
-  background: linear-gradient(120deg, var(--brown-hover) 0%, var(--brown-primary) 55%, var(--brown-muted) 120%);
-  color: var(--white); border-radius: calc(var(--radius) + 8px);
+  position: relative; isolation: isolate; color: var(--ink);
   padding: clamp(2rem, 5vw, 3.5rem);
-  max-width: calc(var(--container) - 48px);
+  max-width: min(calc(var(--container) - 48px), calc(100% - 48px));
 }
+/* ::before = i due cerchi di colore, ::after = la lastra di vetro che li sfoca */
+.talents-inner::before {
+  content: ""; position: absolute; inset: -30px -22px; z-index: -1; --c1: 150px; --c2: 125px;
+  background:
+    radial-gradient(circle var(--c1) at calc(100% - var(--c1) - 2px) calc(var(--c1) + 2px), #A06B43 99%, transparent) no-repeat,
+    radial-gradient(circle var(--c2) at calc(var(--c2) + 2px) calc(100% - var(--c2) - 2px), #B8906C 99%, transparent) no-repeat;
+}
+.talents-inner::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: calc(var(--radius) + 8px);
+  background: linear-gradient(145deg, rgba(255, 255, 255, .68), rgba(250, 244, 236, .54));
+  backdrop-filter: blur(28px) saturate(150%); -webkit-backdrop-filter: blur(28px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, .75);
+  box-shadow: 0 24px 50px -22px rgba(59, 40, 30, .45), 0 0 0 1px rgba(107, 68, 42, .08), inset 0 1px 0 rgba(255, 255, 255, .85);
+}
+@media (prefers-reduced-transparency: reduce) { .talents-inner::after { background: var(--bg-card); } }
 .talents-inner > div { max-width: 640px; }
-.talents .eyebrow { color: var(--bg-soft); }
+.talents .eyebrow { color: var(--brown-hover); }
 .talents p:last-child { margin: 0; opacity: .95; }
-.talents .btn { flex-shrink: 0; }
+.talents .btn { flex-shrink: 0; background: var(--coral); color: var(--white); box-shadow: 0 10px 24px -10px rgba(107, 68, 42, .7); }
+.talents .btn:hover { background: var(--coral-dark); }
 
 /* ---------- FAQ ---------- */
 .faq { background: var(--paper-2); }
@@ -702,6 +717,7 @@ body:has(.floating-contacts) .footer-bottom { padding-right: 64px; }
   .floating-contacts { right: 10px; bottom: 10px; }
   .role-switch span { font-size: .85rem; }
   .talents-inner { max-width: calc(100% - 32px); }
+  .talents-inner::before { inset: -20px -12px; --c1: 105px; --c2: 95px; }
   .talents .btn { width: 100%; }
 }
 

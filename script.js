@@ -27,12 +27,13 @@
   /* ---------- Header: ombra allo scroll ---------- */
   const header = document.querySelector('.site-header');
   // ogni elemento della barra diventa chiaro quando sotto di lui c'è una parte marrone
-  const scure = [...document.querySelectorAll('.method, .site-footer')];
+  // (le sezioni scure e, nei Contatti, la scelta selezionata)
+  const scure = '.method, .site-footer, .appt-option input:checked + span';
   const vociBarra = [...header.querySelectorAll('.logo, .main-nav a, .nav-toggle')];
   const onScroll = () => {
     header.classList.toggle('scrolled', window.scrollY > 10);
     const y = header.offsetHeight / 2;
-    const sotto = scure.map((el) => el.getBoundingClientRect()).filter((r) => r.top <= y && r.bottom >= y);
+    const sotto = [...document.querySelectorAll(scure)].map((el) => el.getBoundingClientRect()).filter((r) => r.top <= y && r.bottom >= y);
     vociBarra.forEach((v) => {
       const r = v.getBoundingClientRect();
       const x = r.left + r.width / 2;
@@ -288,6 +289,7 @@
   const success = document.getElementById('form-success');
   // Numero WhatsApp (formato internazionale, solo cifre)
   const WHATSAPP = '393520735011';
+  const EMAIL = 'salvatorisocial10@icloud.com';
   // Toglie emoji e caratteri non riconosciuti (�) dal messaggio WhatsApp
   const pulisciMessaggio = (testo) => testo
     .replace(/\uFFFD/g, '')
@@ -315,7 +317,7 @@
       return;
     }
 
-    // Componi il messaggio con i dati del modulo e apri WhatsApp
+    // Componi il messaggio con i dati del modulo e apri WhatsApp o l'email, in base al pulsante
     const val = (id) => document.getElementById(id).value.trim();
     const talent = form.ruolo.value === 'talento';
 
@@ -344,8 +346,13 @@
       val('messaggio'),
     ].filter((r) => r !== null);
 
-    const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(pulisciMessaggio(righe.join('\n')))}`;
-    window.open(url, '_blank', 'noopener');
+    const testo = pulisciMessaggio(righe.join('\n'));
+    if (e.submitter && e.submitter.dataset.canale === 'email') {
+      const oggetto = `${talent ? 'Candidatura alla rete' : 'Richiesta dal sito'} – ${val('nome')}`;
+      window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(oggetto)}&body=${encodeURIComponent(testo)}`;
+    } else {
+      window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(testo)}`, '_blank', 'noopener');
+    }
     success.hidden = false;
   });
 })();

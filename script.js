@@ -26,19 +26,18 @@
 
   /* ---------- Header: ombra allo scroll ---------- */
   const header = document.querySelector('.site-header');
-  // sopra le parti marroni la barra passa a scritte chiare
-  const scure = [...document.querySelectorAll('.method, .site-footer, .talents-inner')];
-  const scureTelefono = [...document.querySelectorAll('.service-card--alt, .summary-card')];
+  // ogni elemento della barra diventa chiaro quando sotto di lui c'è una parte marrone
+  const scure = [...document.querySelectorAll('.method, .site-footer, .talents-inner, .service-card--alt, .summary-card')];
+  const vociBarra = [...header.querySelectorAll('.logo, .main-nav a, .nav-toggle')];
   const onScroll = () => {
     header.classList.toggle('scrolled', window.scrollY > 10);
-    const meta = header.offsetHeight / 2;
-    const telefono = window.innerWidth <= 900;
-    const sotto = (el) => {
-      const r = el.getBoundingClientRect();
-      return r.top <= meta && r.bottom >= meta;
-    };
-    header.classList.toggle('on-dark', scure.some(sotto) || (telefono && scureTelefono.some(sotto)));
-    header.classList.toggle('on-mixed', !telefono && scureTelefono.some(sotto));
+    const y = header.offsetHeight / 2;
+    const sotto = scure.map((el) => el.getBoundingClientRect()).filter((r) => r.top <= y && r.bottom >= y);
+    vociBarra.forEach((v) => {
+      const r = v.getBoundingClientRect();
+      const x = r.left + r.width / 2;
+      v.classList.toggle('su-scuro', sotto.some((s) => s.left <= x && s.right >= x));
+    });
   };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });

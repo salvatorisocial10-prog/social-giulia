@@ -134,33 +134,24 @@ section { padding-block: clamp(72px, 10vw, 128px); }
 .site-header .header-inner { position: relative; width: calc(100% - 24px); height: calc(100% - 4px); pointer-events: auto; }
 .site-header .header-inner::before {
   content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 22px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, .5), rgba(250, 244, 236, .34)) rgba(250, 247, 242, 0);
-  backdrop-filter: blur(16px) saturate(180%); -webkit-backdrop-filter: blur(16px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, .7);
-  box-shadow: 0 10px 30px -14px rgba(59, 40, 30, .28), 0 0 0 1px rgba(107, 68, 42, .07), inset 0 1px 0 rgba(255, 255, 255, .9);
-  transition: box-shadow .3s, background-color .3s, border-color .3s;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .05));
+  backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, .45);
+  box-shadow: 0 0 0 1px rgba(107, 68, 42, .1), 0 12px 32px -20px rgba(59, 40, 30, .4), inset 0 1px 0 rgba(255, 255, 255, .5);
 }
-.site-header.scrolled:not(.on-dark) .header-inner::before { box-shadow: 0 18px 40px -16px rgba(59, 40, 30, .42), 0 0 0 1px rgba(107, 68, 42, .08), inset 0 1px 0 rgba(255, 255, 255, .9); }
-/* Sopra schede meta chiare e meta scure: vetro piu pieno, cosi si legge tutto */
-.site-header.on-mixed .header-inner::before { background-color: rgba(250, 247, 242, .62); }
-/* Sopra le sezioni marroni: vetro scuro e scritte chiare (classe messa da script.js) */
-.site-header.on-dark .header-inner::before {
-  background: linear-gradient(135deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, .08));
-  border-color: rgba(255, 255, 255, .28);
-  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .25);
-}
-.site-header .logo, .site-header .logo-text small, .site-header .logo-text .dot, .site-header .logo-mark, .nav-toggle span { transition: color .3s, filter .3s, background-color .3s, transform .3s var(--ease), opacity .2s; }
-.site-header.on-dark .logo, .site-header.on-dark .logo-text small, .site-header.on-dark .logo-text .dot { color: var(--paper); }
-.site-header.on-dark .logo-text { border-left-color: rgba(255, 255, 255, .35); }
-.site-header.on-dark .logo-mark { filter: brightness(0) invert(.95); }
-.site-header.on-dark .nav-toggle span { background: var(--paper); }
+/* Logo, voci e bottone diventano chiari quando sotto di loro c'e una parte marrone (classe messa da script.js) */
+.site-header .logo, .site-header .logo-text, .site-header .logo-text small, .site-header .logo-text .dot, .site-header .logo-mark, .nav-toggle span { transition: color .25s, filter .25s, background-color .25s, border-color .25s, transform .3s var(--ease), opacity .2s; }
+.site-header .logo.su-scuro, .site-header .logo.su-scuro small, .site-header .logo.su-scuro .dot { color: var(--paper); }
+.site-header .logo.su-scuro .logo-text { border-left-color: rgba(255, 255, 255, .35); }
+.site-header .logo.su-scuro .logo-mark { filter: brightness(0) invert(.95); }
+.nav-toggle.su-scuro span { background: var(--paper); }
 @media (min-width: 901px) {
-  .site-header.on-dark .main-nav ul a, .site-header.on-dark .main-nav ul a:hover, .site-header.on-dark .main-nav ul a.active { color: var(--paper); }
-  .site-header.on-dark .main-nav .btn { background: var(--bg-soft); color: var(--brown-dark); }
+  .main-nav ul a.su-scuro, .main-nav ul a.su-scuro:hover, .main-nav ul a.su-scuro.active { color: var(--paper); }
+  .main-nav .btn.su-scuro { background: var(--bg-soft); color: var(--brown-dark); }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .site-header.on-dark .header-inner::before { background: var(--brown-dark) !important; }
-  .site-header:not(.on-dark) .header-inner::before, .main-nav { background: var(--paper) !important; }
+  .site-header .header-inner::before { background: rgba(140, 109, 86, .25); }
+  .main-nav { background: var(--paper) !important; }
 }
 .site-header .logo { gap: .9rem; }
 .site-header .logo-mark { height: 40px; }

@@ -337,9 +337,23 @@ section { padding-block: clamp(72px, 10vw, 128px); }
 .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 88px); align-items: start; }
 .why-intro { position: static; }
 .why-intro h1 { font-size: clamp(2rem, 4vw, 3.1rem); }
-.why-photo { position: relative; margin: 0 0 1.8rem; width: min(300px, 100%); }
-.why-photo::before { content: ""; position: absolute; inset: 14px -14px -14px 14px; border-radius: calc(var(--radius) + 6px); background: var(--border-soft); opacity: 1; z-index: 0; }
-.why-photo img { position: relative; z-index: 1; display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; border-radius: calc(var(--radius) + 6px); box-shadow: var(--shadow); }
+.why-photo { position: relative; isolation: isolate; margin: 0 0 2.6rem; padding: 16px; width: min(332px, 100%); }
+/* ::before = cerchi di colore, ::after = cornice di vetro attorno alla foto */
+.why-photo::before {
+  content: ""; position: absolute; inset: -26px -24px; z-index: -1; --c1: 105px; --c2: 95px;
+  background:
+    radial-gradient(circle var(--c1) at calc(100% - var(--c1) - 2px) calc(var(--c1) + 2px), #A06B43 99%, transparent) no-repeat,
+    radial-gradient(circle var(--c2) at calc(var(--c2) + 2px) calc(100% - var(--c2) - 2px), #B8906C 99%, transparent) no-repeat;
+}
+.why-photo::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: calc(var(--radius) + 14px);
+  background: linear-gradient(145deg, rgba(255, 255, 255, .5), rgba(250, 244, 236, .34));
+  backdrop-filter: blur(16px) saturate(150%); -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, .8);
+  box-shadow: 0 24px 50px -22px rgba(59, 40, 30, .45), 0 0 0 1px rgba(107, 68, 42, .08), inset 0 1px 0 rgba(255, 255, 255, .85);
+}
+@media (prefers-reduced-transparency: reduce) { .why-photo::after { background: var(--bg-card); } }
+.why-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; border-radius: var(--radius); }
 .why-intro p { color: var(--ink-soft); }
 .why-intro .wave { display: inline-block; transform-origin: 70% 70%; animation: wave 2.4s 1s ease-in-out 2; }
 @keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(14deg); } 20%, 40% { transform: rotate(-8deg); } }
@@ -741,9 +755,16 @@ body:has(.floating-contacts) .footer-bottom { padding-right: 64px; }
   .role-switch span { font-size: .85rem; }
   .talents-inner { max-width: calc(100% - 32px); }
   .about-grid::before { inset: -20px -12px; --c1: 105px; --c2: 95px; }
+  .why-photo::before { inset: -20px -12px; }
   .why-list::before { inset: -20px -12px; --c1: 105px; --c2: 90px; --c3: 100px; }
   .talents-inner::before { inset: -20px -12px; --c1: 105px; --c2: 95px; }
   .talents .btn { width: 100%; }
+}
+
+/* telefoni molto piccoli: "amministrazione" non deve far uscire le schede dallo schermo */
+@media (max-width: 359px) {
+  .why-item { padding: 1.3rem 1rem; gap: .8rem; }
+  .why-emoji { width: 44px; height: 44px; font-size: 1.35rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

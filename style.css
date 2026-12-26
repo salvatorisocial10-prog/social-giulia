@@ -441,8 +441,23 @@ section { padding-block: clamp(72px, 10vw, 128px); }
 
 /* ---------- FAQ ---------- */
 .faq { background: var(--paper-2); }
-.faq-list { display: grid; gap: .9rem; }
-.faq-item { background: var(--paper); border-radius: var(--radius-sm); border: 1px solid var(--line); overflow: hidden; }
+.faq-list { display: grid; gap: .9rem; position: relative; isolation: isolate; }
+/* cerchi di colore dietro alle domande: si intravedono attraverso il vetro */
+.faq-list::before {
+  content: ""; position: absolute; inset: -28px -22px; z-index: -1; --c1: 125px; --c2: 115px; --c3: 90px;
+  background:
+    radial-gradient(circle var(--c1) at calc(100% - var(--c1) - 2px) calc(var(--c1) + 2px), #A06B43 99%, transparent) no-repeat,
+    radial-gradient(circle var(--c2) at calc(var(--c2) + 2px) calc(100% - var(--c2) - 2px), #B8906C 99%, transparent) no-repeat,
+    radial-gradient(circle var(--c3) at 46% 48%, #D0A987 99%, transparent) no-repeat;
+}
+.faq-item {
+  border-radius: var(--radius-sm); overflow: hidden;
+  background: linear-gradient(145deg, rgba(255, 255, 255, .7), rgba(250, 244, 236, .56));
+  backdrop-filter: blur(22px) saturate(150%); -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, .75);
+  box-shadow: 0 14px 28px -20px rgba(59, 40, 30, .42), 0 0 0 1px rgba(107, 68, 42, .07), inset 0 1px 0 rgba(255, 255, 255, .85);
+}
+@media (prefers-reduced-transparency: reduce) { .faq-item { background: var(--bg-card); } }
 .faq-item summary {
   cursor: pointer; list-style: none; padding: 1.25rem 3.5rem 1.25rem 1.5rem; position: relative;
   font-weight: 700; font-size: 1.05rem;
@@ -451,10 +466,10 @@ section { padding-block: clamp(72px, 10vw, 128px); }
 .faq-item summary::after {
   content: "+"; position: absolute; right: 1.3rem; top: 50%; transform: translateY(-50%);
   width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%;
-  background: var(--sage); font-size: 1.3rem; font-weight: 500; transition: transform .3s var(--ease), background .3s;
+  background: rgba(255, 255, 255, .6); box-shadow: 0 0 0 1px rgba(107, 68, 42, .12); font-size: 1.3rem; font-weight: 500; transition: transform .3s var(--ease), background .3s;
 }
 .faq-item[open] summary::after { transform: translateY(-50%) rotate(45deg); background: var(--coral); color: var(--white); }
-.faq-body { padding: 0 1.5rem 1.3rem; color: var(--ink-soft); }
+.faq-body { padding: 0 1.5rem 1.3rem; color: var(--text-body); }
 .faq-body p { margin: 0; }
 
 /* ---------- Contact ---------- */
@@ -811,6 +826,7 @@ body:has(.floating-contacts) .footer-bottom { padding-right: 64px; }
   .role-switch span { font-size: .85rem; }
   .talents-inner { max-width: calc(100% - 32px); }
   .about-grid::before { inset: -20px -12px; --c1: 105px; --c2: 95px; }
+  .faq-list::before { inset: -20px -12px; --c1: 105px; --c2: 95px; --c3: 80px; }
   .contact-form::before { inset: -20px -12px; --c1: 110px; --c2: 100px; }
   .quote-form::before { inset: -20px -12px; --c1: 105px; --c2: 95px; }
   .problem-grid::before { inset: -20px -12px; --c1: 105px; --c2: 95px; --c3: 90px; }

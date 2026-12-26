@@ -39,7 +39,7 @@
   --shadow: 0 20px 50px -20px rgba(59, 40, 30, .25);
   --shadow-sm: 0 8px 24px -12px rgba(59, 40, 30, .2);
   --container: 1180px;
-  --header-h: 76px;
+  --header-h: 80px;
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
 
@@ -128,12 +128,16 @@ section { padding-block: clamp(72px, 10vw, 128px); }
 .site-header {
   position: sticky; top: 0; z-index: 50;
   height: var(--header-h);
-  background: rgba(250, 247, 242, .82);
+  background: rgba(250, 247, 242, .97);
   backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid transparent;
-  transition: border-color .3s, box-shadow .3s;
+  border-bottom: 1px solid var(--line);
+  transition: box-shadow .3s;
 }
-.site-header.scrolled { border-color: var(--line); box-shadow: 0 6px 20px -16px rgba(59, 40, 30, .4); }
+.site-header.scrolled { box-shadow: 0 10px 30px -24px rgba(59, 40, 30, .45); }
+.site-header .logo { gap: .9rem; }
+.site-header .logo-mark { height: 40px; }
+.site-header .logo-text { padding-left: .9rem; border-left: 1px solid var(--line); font-weight: 600; font-size: 1.28rem; }
+.site-header .logo-text small { font-size: .62rem; letter-spacing: .24em; margin-top: .4rem; }
 .header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 
 .logo { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--ink); }
@@ -143,14 +147,20 @@ section { padding-block: clamp(72px, 10vw, 128px); }
 .logo-text .dot { color: var(--coral); }
 .logo-text small { font-family: var(--font-body); font-size: .68rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: .3rem; }
 
-.main-nav { display: flex; align-items: center; gap: 2rem; }
-.main-nav ul { display: flex; gap: 1.8rem; }
-.main-nav ul a { text-decoration: none; font-weight: 500; font-size: .97rem; position: relative; padding-block: .3rem; }
+.main-nav { display: flex; align-items: center; gap: 2.2rem; }
+.main-nav ul { display: flex; gap: 2.2rem; }
+.main-nav ul a {
+  position: relative; padding-block: .45rem; text-decoration: none;
+  font-weight: 500; font-size: .92rem; letter-spacing: .025em; color: var(--text-body); transition: color .25s;
+}
+.main-nav ul a:hover, .main-nav ul a.active { color: var(--coral); }
 .main-nav ul a::after {
-  content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 2px;
-  background: var(--coral); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease);
+  content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 1px;
+  background: currentColor; transform: scaleX(0); transition: transform .35s var(--ease);
 }
 .main-nav ul a:hover::after, .main-nav ul a.active::after { transform: scaleX(1); }
+.main-nav .btn { padding: .8rem 1.5rem; border-width: 1px; font-weight: 500; font-size: .9rem; letter-spacing: .025em; box-shadow: none; }
+.main-nav .btn:hover { transform: none; }
 
 .nav-toggle { display: none; width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; position: relative; }
 .nav-toggle span { position: absolute; left: 10px; right: 10px; height: 2px; background: var(--ink); border-radius: 2px; transition: transform .3s var(--ease), opacity .2s; }
@@ -595,7 +605,7 @@ body:has(.floating-contacts) .footer-bottom { padding-right: 64px; }
    Responsive
    ========================================================= */
 @media (max-width: 1024px) {
-  .main-nav ul { gap: 1.2rem; }
+  .main-nav, .main-nav ul { gap: 1.4rem; }
 }
 
 @media (max-width: 900px) {
@@ -613,6 +623,9 @@ body:has(.floating-contacts) .footer-bottom { padding-right: 64px; }
   .main-nav ul { flex-direction: column; gap: 0; }
   .main-nav ul a { display: block; padding: .9rem 0; border-bottom: 1px solid var(--line); font-size: 1.1rem; }
   .main-nav ul a::after { display: none; }
+  .main-nav .btn { padding: 1rem 1.5rem; font-size: 1rem; }
+  .site-header .logo-mark { height: 36px; }
+  .site-header .logo-text { font-size: 1.2rem; }
 
   .hero-grid { grid-template-columns: 1fr; }
   .hero-visual { max-width: 520px; margin-inline: auto; width: 100%; }

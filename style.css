@@ -734,20 +734,42 @@ mark.todo { background: #FFE58A; color: var(--ink); padding: 0 .3em; border-radi
 .site-footer { background: var(--ink); color: rgba(250, 247, 242, .8); padding: 64px 0 28px; }
 .logo--light { color: var(--paper); }
 .logo--light .logo-text small { color: rgba(250, 247, 242, .6); }
-.footer-inner { display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap; padding-bottom: 2.5rem; border-bottom: 1px solid rgba(250, 247, 242, .15); }
+.footer-inner {
+  display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap;
+  position: relative; isolation: isolate; padding: clamp(1.6rem, 4vw, 2.6rem);
+  max-width: min(calc(var(--container) - 48px), calc(100% - 48px));
+}
+/* vetro scuro: ::before = cerchi di colore, ::after = lastra che li sfoca */
+.footer-inner::before {
+  content: ""; position: absolute; inset: -24px -20px; z-index: -1; --c1: 120px; --c2: 105px;
+  background:
+    radial-gradient(circle var(--c1) at calc(100% - var(--c1) - 2px) calc(var(--c1) + 2px), #80502F 99%, transparent) no-repeat,
+    radial-gradient(circle var(--c2) at calc(var(--c2) + 2px) calc(100% - var(--c2) - 2px), #7A5B45 99%, transparent) no-repeat;
+}
+.footer-inner::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: calc(var(--radius) + 8px);
+  background: linear-gradient(145deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .05));
+  backdrop-filter: blur(26px) saturate(100%); -webkit-backdrop-filter: blur(26px) saturate(100%);
+  border: 1px solid rgba(255, 255, 255, .2);
+  box-shadow: 0 24px 50px -22px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .22);
+}
+@media (prefers-reduced-transparency: reduce) { .footer-inner::after { background: #4A382E; } }
+.footer-inner .logo-text small { color: rgba(250, 247, 242, .82); }
+.footer-inner .footer-tag, .footer-inner .footer-links { color: rgba(250, 247, 242, .95); }
 .footer-tag { max-width: 360px; margin: 1rem 0 0; font-size: .97rem; }
 .footer-social { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.4rem; }
 .footer-social a {
   display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
   color: var(--white); text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, .38); box-shadow: 0 8px 18px -10px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .4);
   transition: transform .25s var(--ease), filter .25s, box-shadow .25s;
 }
 .footer-social a:hover { transform: translateY(-3px); filter: brightness(1.08); box-shadow: 0 10px 20px -8px rgba(0, 0, 0, .5); }
 .footer-social svg { width: 22px; height: 22px; }
-.footer-social a[aria-label="WhatsApp"] { background: #25D366; color: #0B3B1E; }
+.footer-social a[aria-label="WhatsApp"] { background: rgba(37, 211, 102, .86); color: #0B3B1E; }
 .footer-social a[aria-label="Instagram"] { background: radial-gradient(circle at 30% 107%, #FDF497 0%, #FD5949 45%, #D6249F 60%, #285AEB 90%); }
-.footer-social a[aria-label="Facebook"] { background: #1877F2; }
-.footer-social a[aria-label="YouTube"] { background: #FF0000; }
+.footer-social a[aria-label="Facebook"] { background: rgba(24, 119, 242, .82); }
+.footer-social a[aria-label="YouTube"] { background: rgba(255, 0, 0, .78); }
 .footer-social a[aria-label^="Email"] { background: var(--coral); }
 .footer-links { display: flex; flex-wrap: wrap; gap: 1rem 2rem; }
 .footer-links a, .footer-bottom a { text-decoration: none; }
@@ -867,7 +889,8 @@ body:has(.floating-contacts) .footer-bottom { padding-right: 64px; }
   /* su telefono: solo icone tonde */
   .floating-contacts { right: 10px; bottom: 10px; }
   .role-switch span { font-size: .85rem; }
-  .talents-inner { max-width: calc(100% - 32px); }
+  .talents-inner, .footer-inner { max-width: calc(100% - 32px); }
+  .footer-inner::before { inset: -20px -12px; --c1: 105px; --c2: 95px; }
   .project::before { inset: -20px -12px; --c1: 110px; --c2: 105px; }
   .about-grid::before { inset: -20px -12px; --c1: 105px; --c2: 95px; }
   .faq-list::before { inset: -20px -12px; --c1: 105px; --c2: 95px; --c3: 80px; }
@@ -899,7 +922,7 @@ body:has(.floating-contacts) .footer-bottom { padding-right: 64px; }
 .method .btn-primary:hover { background: var(--bg-card); }
 .method .step-num { background: var(--brown-muted); }
 .logo--light .logo-mark, .logo--light .logo-text .dot { color: var(--border-soft); }
-.footer-social a[aria-label^="Email"] { background: var(--brown-muted); }
+.footer-social a[aria-label^="Email"] { background: rgba(255, 255, 255, .16); }
 
 /* Zone servite, sotto il titolo principale */
 .hero-place { margin: -.2rem 0 1.1rem; font-family: var(--font-display); font-size: clamp(1.1rem, 1.8vw, 1.35rem); font-weight: 600; color: var(--brown-primary); }

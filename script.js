@@ -8,6 +8,18 @@
   // senza JS il contenuto resta sempre visibile.
   document.documentElement.classList.add('js');
 
+  /* ---------- Pagina sempre aggiornata ----------
+     Se il browser mostra una copia vecchia della pagina, la ricarica una volta sola. */
+  const navInfo = performance.getEntriesByType('navigation')[0];
+  if (location.protocol === 'https:' && navInfo && navInfo.type !== 'reload') {
+    fetch(location.pathname, { cache: 'no-cache' }).then((res) => {
+      const online = Date.parse(res.headers.get('last-modified'));
+      const mostrata = Date.parse(document.lastModified);
+      const staScrivendo = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+      if (res.ok && online - mostrata > 1000 && !staScrivendo) location.reload();
+    }).catch(() => {});
+  }
+
   /* ---------- Anno nel footer ---------- */
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();

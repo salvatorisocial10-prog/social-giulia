@@ -26,9 +26,23 @@
 
   /* ---------- Header: ombra allo scroll ---------- */
   const header = document.querySelector('.site-header');
-  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 10);
+  // sopra le parti marroni la barra passa a scritte chiare
+  const scure = [...document.querySelectorAll('.method, .site-footer, .talents-inner')];
+  const scureTelefono = [...document.querySelectorAll('.service-card--alt, .summary-card')];
+  const onScroll = () => {
+    header.classList.toggle('scrolled', window.scrollY > 10);
+    const meta = header.offsetHeight / 2;
+    const telefono = window.innerWidth <= 900;
+    const sotto = (el) => {
+      const r = el.getBoundingClientRect();
+      return r.top <= meta && r.bottom >= meta;
+    };
+    header.classList.toggle('on-dark', scure.some(sotto) || (telefono && scureTelefono.some(sotto)));
+    header.classList.toggle('on-mixed', !telefono && scureTelefono.some(sotto));
+  };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
 
   /* ---------- Icone WhatsApp/Email: nascoste mentre si scorre (solo telefono, via CSS) ---------- */
   const floatContact = document.querySelector('.floating-contacts');

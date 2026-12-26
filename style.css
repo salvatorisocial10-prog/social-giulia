@@ -605,7 +605,7 @@ body:has(.floating-contacts) .footer-bottom { padding-right: 64px; }
 /* telefono: le card occupano tutta la larghezza, quindi mentre si scorre le icone si nascondono */
 @media (max-width: 900px) {
   .floating-contacts { transition: opacity .3s, transform .3s var(--ease); }
-  .floating-contacts.is-scrolling { opacity: 0; transform: translateX(80px); pointer-events: none; }
+  .floating-contacts.is-scrolling, .floating-contacts.sopra-bottone:not(:focus-within) { opacity: 0; transform: translateX(80px); pointer-events: none; }
 }
 /* schermi medi: il contenuto arriva vicino al bordo, lascio spazio alle icone a destra */
 @media (min-width: 901px) and (max-width: 1279px) {

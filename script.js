@@ -47,10 +47,29 @@
   const floatContact = document.querySelector('.floating-contacts');
   if (floatContact) {
     let idle;
+    // se in quel punto c'è un bottone, le icone restano nascoste per non coprirlo
+    const bottoniPagina = [...document.querySelectorAll('main .btn')];
+    const controllaIcone = () => {
+      const x = floatContact.offsetLeft, y = floatContact.offsetTop, margine = 6;
+      floatContact.classList.toggle('sopra-bottone', bottoniPagina.some((b) => {
+        const r = b.getBoundingClientRect();
+        return r.width > 0 && r.right > x - margine && r.left < x + floatContact.offsetWidth + margine
+          && r.bottom > y - margine && r.top < y + floatContact.offsetHeight + margine;
+      }));
+    };
+    controllaIcone();
+    window.addEventListener('load', controllaIcone);
+    // ricontrollo quando finisce l'animazione d'ingresso, che sposta i bottoni
+    document.addEventListener('transitionend', (e) => { if (e.target.matches('.reveal')) controllaIcone(); });
+    window.addEventListener('resize', controllaIcone);
+    if (document.fonts) document.fonts.ready.then(controllaIcone);
     window.addEventListener('scroll', () => {
       floatContact.classList.add('is-scrolling');
       clearTimeout(idle);
-      idle = setTimeout(() => floatContact.classList.remove('is-scrolling'), 900);
+      idle = setTimeout(() => {
+        controllaIcone();
+        floatContact.classList.remove('is-scrolling');
+      }, 900);
     }, { passive: true });
   }
 

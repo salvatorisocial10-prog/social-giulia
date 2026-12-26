@@ -440,6 +440,34 @@ section { padding-block: clamp(72px, 10vw, 128px); }
 .talents .btn { flex-shrink: 0; background: var(--coral); color: var(--white); box-shadow: 0 10px 24px -10px rgba(107, 68, 42, .7); }
 .talents .btn:hover { background: var(--coral-dark); }
 
+/* ---------- Progetti ---------- */
+.project {
+  display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(32px, 4vw, 56px); align-items: center;
+  position: relative; isolation: isolate; padding: clamp(1.5rem, 4vw, 3rem);
+}
+/* ::before = cerchi di colore, ::after = lastra di vetro */
+.project::before {
+  content: ""; position: absolute; inset: -30px -22px; z-index: -1; --c1: 160px; --c2: 140px;
+  background:
+    radial-gradient(circle var(--c1) at calc(100% - var(--c1) - 2px) calc(var(--c1) + 2px), #A06B43 99%, transparent) no-repeat,
+    radial-gradient(circle var(--c2) at calc(var(--c2) + 2px) calc(100% - var(--c2) - 2px), #B8906C 99%, transparent) no-repeat;
+}
+.project::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: calc(var(--radius) + 8px);
+  background: linear-gradient(145deg, rgba(255, 255, 255, .7), rgba(250, 244, 236, .56));
+  backdrop-filter: blur(28px) saturate(150%); -webkit-backdrop-filter: blur(28px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, .75);
+  box-shadow: 0 24px 50px -22px rgba(59, 40, 30, .45), 0 0 0 1px rgba(107, 68, 42, .08), inset 0 1px 0 rgba(255, 255, 255, .85);
+}
+@media (prefers-reduced-transparency: reduce) { .project::after { background: var(--bg-card); } }
+.project-media { position: relative; padding: 0 7% 9% 0; }
+.project-media img { display: block; height: auto; background: var(--bg-page); box-shadow: 0 22px 44px -20px rgba(59, 40, 30, .55), 0 0 0 1px rgba(107, 68, 42, .14); }
+.project-pc { width: 100%; border-radius: 14px; }
+.project-tel { position: absolute; right: 0; bottom: 0; width: 24%; border-radius: 14px; border: 4px solid var(--brown-dark); }
+.project-label { margin: 0 0 .6rem; font-weight: 700; font-size: .9rem; color: var(--brown-hover); }
+.project-text h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
+.project-text p { color: var(--text-body); }
+
 /* ---------- FAQ ---------- */
 .faq { background: var(--paper-2); }
 .faq-list { display: grid; gap: .9rem; position: relative; isolation: isolate; }
@@ -767,6 +795,13 @@ body:has(.floating-contacts) .footer-bottom { padding-right: 64px; }
 @media (max-width: 1024px) {
   .main-nav, .main-nav ul { gap: 1.4rem; }
 }
+/* tablet orizzontale e finestre strette: le cinque voci e il bottone restano su una riga */
+@media (min-width: 901px) and (max-width: 1024px) {
+  .main-nav, .main-nav ul { gap: 1.05rem; }
+  .main-nav a { white-space: nowrap; }
+  .main-nav ul a { font-size: .88rem; letter-spacing: 0; }
+  .main-nav .btn { padding: .75rem 1rem; font-size: .86rem; letter-spacing: 0; }
+}
 
 @media (max-width: 900px) {
   :root { --header-h: 80px; }
@@ -798,7 +833,7 @@ body:has(.floating-contacts) .footer-bottom { padding-right: 64px; }
   .about-grid { grid-template-columns: 1fr; }
   .steps { grid-template-columns: 1fr; row-gap: 2.2rem; }
   .steps::before { display: none; }
-  .service-grid { grid-template-columns: 1fr; }
+  .service-grid, .project { grid-template-columns: minmax(0, 1fr); }
   /* su mobile le tre esperienze vengono subito dopo "...che mi hanno formata" */
   .why-grid { display: flex; flex-direction: column; gap: 0; }
   .why-intro { display: contents; }
@@ -826,6 +861,7 @@ body:has(.floating-contacts) .footer-bottom { padding-right: 64px; }
   .floating-contacts { right: 10px; bottom: 10px; }
   .role-switch span { font-size: .85rem; }
   .talents-inner { max-width: calc(100% - 32px); }
+  .project::before { inset: -20px -12px; --c1: 110px; --c2: 105px; }
   .about-grid::before { inset: -20px -12px; --c1: 105px; --c2: 95px; }
   .faq-list::before { inset: -20px -12px; --c1: 105px; --c2: 95px; --c3: 80px; }
   .contact-form::before { inset: -20px -12px; --c1: 110px; --c2: 100px; }

@@ -464,6 +464,13 @@ section { padding-block: clamp(72px, 10vw, 128px); }
 .project-media img { display: block; height: auto; background: var(--bg-page); box-shadow: 0 22px 44px -20px rgba(59, 40, 30, .55), 0 0 0 1px rgba(107, 68, 42, .14); }
 .project-pc { width: 100%; border-radius: 14px; }
 .project-tel { position: absolute; right: 0; bottom: 0; width: 24%; border-radius: 14px; border: 4px solid var(--brown-dark); }
+.project-media--solo { padding: 0; }
+.project + .project { margin-top: clamp(72px, 8vw, 104px); }
+/* il secondo progetto ha l'immagine a destra, su telefono torna sopra al testo */
+@media (min-width: 901px) {
+  .project--alt { grid-template-columns: 1fr 1.15fr; }
+  .project--alt .project-media { order: 2; }
+}
 .project-label { margin: 0 0 .6rem; font-weight: 700; font-size: .9rem; color: var(--brown-hover); }
 .project-text h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
 .project-text p { color: var(--text-body); }

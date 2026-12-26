@@ -287,6 +287,7 @@ section { padding-block: clamp(72px, 10vw, 128px); }
 /* ---------- Why ---------- */
 .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 88px); align-items: start; }
 .why-intro { position: static; }
+.why-intro h1 { font-size: clamp(2rem, 4vw, 3.1rem); }
 .why-photo { position: relative; margin: 0 0 1.8rem; width: min(300px, 100%); }
 .why-photo::before { content: ""; position: absolute; inset: 14px -14px -14px 14px; border-radius: calc(var(--radius) + 6px); background: var(--border-soft); opacity: 1; z-index: 0; }
 .why-photo img { position: relative; z-index: 1; display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; border-radius: calc(var(--radius) + 6px); box-shadow: var(--shadow); }

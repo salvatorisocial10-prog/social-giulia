@@ -665,6 +665,3 @@ body:has(.floating-contacts) .footer-bottom { padding-right: 64px; }
 
 /* Zone servite, sotto il titolo principale */
 .hero-place { margin: -.2rem 0 1.1rem; font-family: var(--font-display); font-size: clamp(1.1rem, 1.8vw, 1.35rem); font-weight: 600; color: var(--brown-primary); }
-
-/* Pagina Servizi: linea tra "Come funziona" e il piè di pagina, che hanno lo stesso colore */
-main > .method:last-child { border-bottom: 1px solid rgba(223, 211, 195, .25); }

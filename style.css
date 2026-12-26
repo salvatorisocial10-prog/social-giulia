@@ -250,16 +250,27 @@ section { padding-block: clamp(72px, 10vw, 128px); }
 /* ---------- Cos'è ---------- */
 .about { background: var(--paper-2); }
 .about-note { color: var(--ink-soft); margin: 0; }
-.about-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; max-width: 920px; margin-inline: auto; }
-.about-card {
-  background: var(--white); border-radius: var(--radius); padding: 2rem;
-  border: 1px solid var(--line); box-shadow: var(--shadow-sm); border-top: 5px solid var(--coral);
+.about-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; max-width: 920px; margin-inline: auto; position: relative; isolation: isolate; }
+/* cerchi di colore dietro alle schede: si intravedono attraverso il vetro */
+.about-grid::before {
+  content: ""; position: absolute; inset: -28px -22px; z-index: -1; --c1: 120px; --c2: 105px;
+  background:
+    radial-gradient(circle var(--c1) at calc(100% - var(--c1) - 2px) calc(var(--c1) + 2px), #A06B43 99%, transparent) no-repeat,
+    radial-gradient(circle var(--c2) at calc(var(--c2) + 2px) calc(100% - var(--c2) - 2px), #B8906C 99%, transparent) no-repeat;
 }
+.about-card {
+  border-radius: var(--radius); padding: 2rem;
+  background: linear-gradient(145deg, rgba(255, 255, 255, .7), rgba(250, 244, 236, .56));
+  backdrop-filter: blur(24px) saturate(150%); -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, .75); border-top: 5px solid var(--coral);
+  box-shadow: 0 16px 34px -20px rgba(59, 40, 30, .42), 0 0 0 1px rgba(107, 68, 42, .07);
+}
+@media (prefers-reduced-transparency: reduce) { .about-card { background: var(--bg-card); } }
 .about-card--alt { border-top-color: var(--brown-muted); }
 .about-card p { margin: 0; color: var(--ink-soft); }
 .about-emoji {
   display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 1.1rem;
-  border-radius: 16px; background: var(--paper-2); font-size: 1.8rem; line-height: 1;
+  border-radius: 16px; background: rgba(255, 255, 255, .6); box-shadow: 0 0 0 1px rgba(107, 68, 42, .1); font-size: 1.8rem; line-height: 1;
 }
 
 /* ---------- Problem ---------- */
@@ -729,6 +740,7 @@ body:has(.floating-contacts) .footer-bottom { padding-right: 64px; }
   .floating-contacts { right: 10px; bottom: 10px; }
   .role-switch span { font-size: .85rem; }
   .talents-inner { max-width: calc(100% - 32px); }
+  .about-grid::before { inset: -20px -12px; --c1: 105px; --c2: 95px; }
   .why-list::before { inset: -20px -12px; --c1: 105px; --c2: 90px; --c3: 100px; }
   .talents-inner::before { inset: -20px -12px; --c1: 105px; --c2: 95px; }
   .talents .btn { width: 100%; }

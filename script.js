@@ -27,7 +27,7 @@
   /* ---------- Header: ombra allo scroll ---------- */
   const header = document.querySelector('.site-header');
   // ogni elemento della barra diventa chiaro quando sotto di lui c'è una parte marrone
-  const scure = [...document.querySelectorAll('.method, .site-footer, .service-card--alt')];
+  const scure = [...document.querySelectorAll('.method, .site-footer')];
   const vociBarra = [...header.querySelectorAll('.logo, .main-nav a, .nav-toggle')];
   const onScroll = () => {
     header.classList.toggle('scrolled', window.scrollY > 10);

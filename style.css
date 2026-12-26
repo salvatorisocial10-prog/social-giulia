@@ -287,20 +287,28 @@ section { padding-block: clamp(72px, 10vw, 128px); }
 .problem-answer strong { color: var(--coral-dark); }
 
 /* ---------- Services ---------- */
-.service-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.75rem; }
+.service-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.75rem; position: relative; isolation: isolate; }
+/* cerchi di colore dietro alle schede: si intravedono attraverso il vetro */
+.service-grid::before {
+  content: ""; position: absolute; inset: -30px -22px; z-index: -1; --c1: 160px; --c2: 140px; --c3: 120px;
+  background:
+    radial-gradient(circle var(--c1) at calc(100% - var(--c1) - 2px) calc(var(--c1) + 2px), #A06B43 99%, transparent) no-repeat,
+    radial-gradient(circle var(--c2) at calc(var(--c2) + 2px) calc(100% - var(--c2) - 2px), #B8906C 99%, transparent) no-repeat,
+    radial-gradient(circle var(--c3) at 50% 58%, #D0A987 99%, transparent) no-repeat;
+}
 .service-card {
   display: flex; flex-direction: column;
-  background: var(--white); border-radius: var(--radius); padding: clamp(1.8rem, 3.5vw, 2.8rem);
-  border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+  border-radius: var(--radius); padding: clamp(1.8rem, 3.5vw, 2.8rem);
+  background: linear-gradient(145deg, rgba(255, 255, 255, .7), rgba(250, 244, 236, .56));
+  backdrop-filter: blur(28px) saturate(150%); -webkit-backdrop-filter: blur(28px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, .75);
+  box-shadow: 0 20px 44px -22px rgba(59, 40, 30, .42), 0 0 0 1px rgba(107, 68, 42, .07), inset 0 1px 0 rgba(255, 255, 255, .85);
   transition: transform .35s var(--ease), box-shadow .35s;
 }
-.service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
-.service-card--alt { background: var(--ink); color: var(--paper); border-color: transparent; }
-.service-card--alt p, .service-card--alt .check-list li { color: rgba(250, 247, 242, .82); }
-.service-card--alt .text-link { color: var(--sun); }
-.service-card--alt .service-icon { color: var(--sun); }
+.service-card:hover { transform: translateY(-6px); box-shadow: 0 30px 56px -22px rgba(59, 40, 30, .5), 0 0 0 1px rgba(107, 68, 42, .07), inset 0 1px 0 rgba(255, 255, 255, .85); }
+@media (prefers-reduced-transparency: reduce) { .service-card { background: var(--bg-card); } }
 .service-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
-.service-num { font-family: var(--font-display); font-size: 1rem; font-weight: 700; opacity: .5; }
+.service-num { font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--brown-hover); }
 .service-icon { width: 52px; height: 52px; color: var(--coral); }
 .service-card h3 { font-size: clamp(1.6rem, 2.6vw, 2rem); }
 .check-list { margin: .5rem 0 2rem; display: grid; gap: .65rem; }
@@ -755,6 +763,7 @@ body:has(.floating-contacts) .footer-bottom { padding-right: 64px; }
   .role-switch span { font-size: .85rem; }
   .talents-inner { max-width: calc(100% - 32px); }
   .about-grid::before { inset: -20px -12px; --c1: 105px; --c2: 95px; }
+  .service-grid::before { inset: -20px -12px; --c1: 110px; --c2: 105px; --c3: 90px; }
   .why-photo::before { inset: -20px -12px; }
   .why-list::before { inset: -20px -12px; --c1: 105px; --c2: 90px; --c3: 100px; }
   .talents-inner::before { inset: -20px -12px; --c1: 105px; --c2: 95px; }
@@ -775,11 +784,9 @@ body:has(.floating-contacts) .footer-bottom { padding-right: 64px; }
 }
 
 /* ---------- Palette marrone: elementi su sfondo scuro (caffè espresso) ---------- */
-.method .btn-primary,
-.service-card--alt .btn-primary { background: var(--bg-soft); color: var(--brown-dark); box-shadow: none; }
+.method .btn-primary { background: var(--bg-soft); color: var(--brown-dark); box-shadow: none; }
 .method .btn-primary:hover { background: var(--bg-card); }
 .method .step-num { background: var(--brown-muted); }
-.service-card--alt .check-list li::before { background-color: var(--brown-muted); }
 .logo--light .logo-mark, .logo--light .logo-text .dot { color: var(--border-soft); }
 .footer-social a[aria-label^="Email"] { background: var(--brown-muted); }
 

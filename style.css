@@ -531,6 +531,75 @@ section { padding-block: clamp(72px, 10vw, 128px); }
 .contact-page { padding-top: clamp(48px, 8vw, 96px); min-height: calc(100vh - var(--header-h)); }
 .contact-page h1 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); }
 .ci-value { font-family: var(--font-display); font-size: 1.35rem; }
+/* iPhone 18 Pro da usare davvero: si scrive nello schermo */
+.phone-box { text-align: center; }
+.phone-box h2 { font-size: clamp(1.5rem, 2.4vw, 1.9rem); margin-bottom: .5rem; }
+.phone-box > p { color: var(--text-body); max-width: 24rem; margin-inline: auto; }
+.phone-box .phone-note { margin-top: 1.5rem; font-size: .88rem; }
+@media (min-width: 901px) {
+  .contact-grid { grid-template-rows: auto 1fr; }
+  .contact-grid > .contact-form { grid-column: 2; grid-row: 1 / span 2; }
+}
+.iphone--live { position: relative; right: auto; bottom: auto; width: min(300px, 100%); margin: 1.2rem auto 0; text-align: left; }
+.ip-screen { position: absolute; z-index: 1; inset: 1.75% 3.7%; border-radius: 15% / 6.9%; overflow: hidden; display: flex; flex-direction: column; background: #FFF; color: #1c1c1e; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif; font-size: .9rem; line-height: 1.4; }
+.ip-screen p { margin: 0; color: inherit; }
+.ip-screen button { font: inherit; border: 0; cursor: pointer; color: inherit; background: none; }
+.ip-screen button:focus-visible, .ip-screen textarea:focus-visible { outline: 2px solid var(--brown-primary); outline-offset: 1px; }
+.ip-status { display: grid; grid-template-columns: 1fr 66px 1fr; align-items: center; justify-items: center; padding-top: 10px; font-weight: 600; font-size: .8rem; }
+.ip-status i { width: 66px; height: 25px; border-radius: 13px; background: #000; }
+.ip-status svg { width: 54px; }
+.ip-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; width: min(270px, 100%); margin: 1.3rem auto 0; padding: 3px; border-radius: 999px; background: #EFE7DC; }
+.ip-tabs button { font: inherit; border: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: .35rem; min-height: 44px; border-radius: 999px; font-weight: 700; font-size: .95rem; color: var(--brown-dark); }
+.ip-tabs button:focus-visible { outline: 2px solid var(--brown-primary); outline-offset: 2px; }
+.ip-tabs svg { width: 17px; height: 17px; }
+.ip-tabs button[aria-pressed="true"] { background: var(--brown-primary); color: #FFF; }
+.ip-tabs [data-canale="whatsapp"][aria-pressed="true"] { background: #25D366; color: #0B3B1E; }
+.ip-view { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.ip-view[hidden] { display: none; }
+/* chat come WhatsApp su iPhone: sfondo a tutto schermo e barre in vetro sospese */
+.ip-screen[data-canale="whatsapp"] { background: #EFEAE2 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20fill%3D%22none%22%20stroke%3D%22%23b9a994%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20opacity%3D%22.42%22%3E%3Cpath%20d%3D%22M14%2020c0-4%206-5%207-1%201-4%207-3%207%201%200%204-7%208-7%208s-7-4-7-8Z%22%2F%3E%3Cpath%20d%3D%22M62%2012h18a3%203%200%200%201%203%203v9a3%203%200%200%201-3%203h-9l-5%204v-4h-4a3%203%200%200%201-3-3v-9a3%203%200%200%201%203-3Z%22%2F%3E%3Cpath%20d%3D%22M100%2050l3%206%206%201-4.500%204%201%206-5.500-3-5.500%203%201-6-4.500-4%206-1Z%22%2F%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2264%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M26%2066c2%203%206%203%208%200M27%2061v.5M33%2061v.5%22%2F%3E%3Cpath%20d%3D%22M58%2060h4l2-3h8l2%203h4v13H58Z%22%2F%3E%3Ccircle%20cx%3D%2268%22%20cy%3D%2266%22%20r%3D%223.500%22%2F%3E%3Cpath%20d%3D%22M12%20104c8-14%2024-14%2032%200M8%20104h40M28%2094v10M20%2097v7M36%2097v7%22%2F%3E%3Cpath%20d%3D%22M76%2096l20-7-7%2020-4-9Z%22%2F%3E%3C%2Fsvg%3E") 0 0 / 120px; }
+.ip-glass { background: rgba(255, 255, 255, .74); backdrop-filter: blur(14px) saturate(170%); -webkit-backdrop-filter: blur(14px) saturate(170%); box-shadow: 0 3px 12px rgba(0, 0, 0, .1), inset 0 0 0 .5px rgba(255, 255, 255, .95), 0 0 0 .5px rgba(0, 0, 0, .06); color: #0A0A0A; }
+.ip-chat-head { display: flex; align-items: center; gap: 7px; padding: 10px 11px 4px; }
+.ip-back { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; }
+.ip-back svg { width: 21px; height: 21px; margin-left: -2px; }
+.ip-name { display: flex; align-items: center; gap: 8px; min-width: 0; height: 42px; padding: 0 17px 0 4px; border-radius: 21px; }
+.ip-name img { box-sizing: border-box; width: 34px; height: 34px; padding: 4px; object-fit: contain; border-radius: 50%; background: #FAF7F2; }
+.ip-name p { line-height: 1.15; }
+.ip-name strong, .ip-name small { display: block; }
+.ip-name strong { font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+.ip-name small { font-size: 11px; color: #5B6368; }
+.ip-chat { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 3px; padding: 10px 14px 12px; }
+.ip-day { align-self: center; margin-bottom: 8px; padding: 4px 11px; border-radius: 999px; background: rgba(255, 255, 255, .85); color: #54595D; font-size: 11.5px; font-weight: 600; }
+.ip-chat p { position: relative; max-width: 100%; padding: 7px 11px 8px; border-radius: 17px; background: #FFF; color: #0A0A0A; font-size: 15px; line-height: 1.32; letter-spacing: -.01em; box-shadow: 0 .5px 1px rgba(0, 0, 0, .1); }
+.ip-chat p small { float: right; margin: 6px 0 -3px 9px; font-size: 11px; color: #6B7176; }
+/* su iPhone la codina e' in basso, sull'ultimo fumetto */
+.ip-chat p:last-child::before { content: ""; position: absolute; left: -6px; bottom: 0; width: 15px; height: 16px; background: #FFF; clip-path: path("M6 0C6 7 5 12 0 15C6 16.500 11 15 15 11V0Z"); }
+.ip-write { display: flex; align-items: flex-end; gap: 6px; padding: 4px 9px 23px; cursor: text; }
+.ip-plus { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; }
+.ip-write .ip-glass svg { flex: none; width: 22px; height: 22px; }
+.ip-write textarea::placeholder { white-space: nowrap; }
+@media (max-width: 359px) { .ip-write:not(.scritto) .ip-field svg { display: none; } }
+.ip-field { flex: 1; min-width: 0; display: flex; align-items: flex-end; border-radius: 20px; cursor: text; }
+.ip-field svg { margin: 0 9px 8.5px 0; }
+.ip-extra { flex: none; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 9px; border-radius: 20px; }
+/* come nell'app: fotocamera e microfono lasciano il posto all'invio quando scrivi */
+.ip-write.scritto .ip-extra, .ip-write:not(.scritto) button { display: none !important; }
+.ip-screen textarea { width: 100%; font: inherit; font-size: 16px; line-height: 1.35; color: #1c1c1e; border: 0; resize: none; background: #FFF; }
+.ip-screen textarea::placeholder { color: #6b6b70; }
+.ip-screen .ip-write textarea { padding: 9px 4px 9px 14px; height: 40px; max-height: 130px; border-radius: 20px; background: transparent; }
+.ip-screen .ip-write textarea:focus-visible { outline: 0; }
+.ip-screen button[type="submit"] { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--brown-primary); color: #FFF; }
+.ip-screen .ip-wa button[type="submit"] { width: 40px; height: 40px; background: #1DAA61; color: #FFF; }
+.ip-screen button[type="submit"] svg { width: 21px; height: 21px; }
+.ip-mail-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px 8px; font-size: 1.1rem; }
+.ip-row { padding: 9px 0; margin: 0 14px !important; border-bottom: 1px solid rgba(0, 0, 0, .1); font-size: .82rem; overflow-wrap: anywhere; }
+.ip-row span { color: #6b6b70; }
+.ip-mail textarea { flex: 1; min-height: 0; padding: 12px 14px; }
+.ip-screen .ip-error { padding: 0 14px; font-size: .82rem; font-weight: 700; color: #A3241B; }
+.ip-wa .ip-error:not(:empty) { align-self: center; margin-bottom: 8px; padding: 5px 12px; border-radius: 8px; background: #FFF; }
+.ip-mail .ip-error { padding-bottom: 28px; }
+.ip-home { position: absolute; left: 50%; bottom: 7px; width: 35%; height: 4px; border-radius: 2px; background: #111; transform: translateX(-50%); pointer-events: none; }
+
 .contact-info { display: grid; gap: 1rem; margin-top: 2rem; }
 .contact-info li { display: flex; flex-direction: column; }
 .ci-label { font-size: .78rem; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); font-weight: 700; }

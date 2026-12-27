@@ -360,3 +360,54 @@
     success.hidden = false;
   });
 })();
+
+/* ---------- iPhone nei Contatti: messaggio veloce su WhatsApp o via email ---------- */
+(() => {
+  const schermo = document.querySelector('.ip-screen');
+  if (!schermo) return;
+  const schede = document.querySelectorAll('.ip-tabs button');
+  const viste = schermo.querySelectorAll('.ip-view');
+  const testi = schermo.querySelectorAll('textarea');
+
+  schede.forEach((b) => b.addEventListener('click', () => {
+    schermo.dataset.canale = b.dataset.canale;
+    schede.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    viste.forEach((v) => { v.hidden = v.dataset.canale !== b.dataset.canale; });
+    if (b.dataset.canale === 'whatsapp') adatta();
+  }));
+
+  // la casella della chat cresce mentre scrivi, come su WhatsApp
+  const chat = schermo.querySelector('.ip-write textarea');
+  const barra = schermo.querySelector('.ip-write');
+  const adatta = () => {
+    barra.classList.toggle('scritto', chat.value.trim() !== '');
+    chat.style.height = 'auto';
+    chat.style.height = `${Math.max(40, Math.min(chat.scrollHeight, 130))}px`;
+  };
+  barra.addEventListener('click', (e) => { if (!e.target.closest('button')) chat.focus(); });
+  window.addEventListener('pageshow', adatta);
+
+  // quello che scrivi resta anche se passi da WhatsApp a Email
+  testi.forEach((t) => t.addEventListener('input', () => {
+    testi.forEach((x) => { if (x !== t) x.value = t.value; });
+    schermo.querySelectorAll('.ip-error').forEach((e) => { e.textContent = ''; });
+    if (t === chat) adatta();
+  }));
+
+  viste.forEach((v) => v.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const campo = v.querySelector('textarea');
+    // le emoji arrivano come simboli illeggibili su alcuni telefoni: le tolgo
+    const testo = campo.value.replace(/[\p{Extended_Pictographic}\uFE0F\uFFFD]/gu, '').trim();
+    if (!testo) {
+      v.querySelector('.ip-error').textContent = 'Scrivi prima il tuo messaggio.';
+      campo.focus();
+      return;
+    }
+    if (v.dataset.canale === 'email') {
+      window.location.href = `mailto:salvatorisocial10@icloud.com?subject=${encodeURIComponent('Richiesta informazioni')}&body=${encodeURIComponent(testo)}`;
+    } else {
+      window.open(`https://wa.me/393520735011?text=${encodeURIComponent(testo)}`, '_blank', 'noopener');
+    }
+  }));
+})();

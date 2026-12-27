@@ -300,36 +300,53 @@
     .replace(/^[ \t]+|[ \t]+$/gm, '')
     .trim();
 
-  // Compone il messaggio con i dati del modulo (le voci ancora vuote restano fuori)
+  // Compone il messaggio con i dati del modulo (le voci ancora vuote restano fuori).
+  // Su WhatsApp i titoli sono in grassetto (*cosi*), nell'email il testo e' semplice.
   const val = (id) => document.getElementById(id).value.trim();
-  function componi() {
+  const CON = { 'Con Giulia': 'con te', 'Con il professionista': 'con il professionista' };
+  const AREE = { Entrambi: 'Siti web e social media', 'Non lo so ancora, consigliami tu': 'Da definire insieme' };
+  function componi(canale) {
+    const wa = canale === 'whatsapp';
     const talent = form.ruolo.value === 'talento';
+    const nome = val('nome');
+    const titolo = (t) => (wa ? `*${t}*` : t);
+    const voce = (t, valore) => (valore ? `${titolo(`${t}:`)} ${valore}` : null);
+
     const con = (form.querySelector('input[name="appuntamento"]:checked') || {}).value || 'Con Giulia';
     const data = val('giorno') ? new Date(`${val('giorno')}T12:00`) : null;
     const quando = con === 'Con Giulia' && data && ORARI[data.getDay()]
-      ? [data.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' }), val('orario') ? `ore ${val('orario')}` : ''].filter(Boolean).join(', ')
-      : '';
-    const voce = (nome, valore) => (valore ? `${nome}: ${valore}` : null);
-    const righe = [
-      talent ? 'Ciao Giulia! Vorrei entrare nella rete di Ponte Creativo.' : 'Ciao Giulia! Cerco un professionista.',
-      '',
-      voce('Nome', val('nome')),
-      voce('Email', val('email')),
-      voce(talent ? 'Sito / portfolio' : 'Azienda', val('azienda')),
-      voce(talent ? 'Area' : 'Servizio', val('servizio')),
-      talent ? null : `Vorrei un appuntamento: ${con}${quando ? ` – ${quando}` : ''}`,
-      talent ? null : voce('Tempi', val('quando')),
-      talent ? null : voce('Budget', val('budget')),
-      val('messaggio') ? `\n${val('messaggio')}` : null,
-    ].filter((r) => r !== null);
-    return { talent, testo: pulisciMessaggio(righe.join('\n')) };
+      ? data.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' }) + (val('orario') ? ` alle ${val('orario')}` : ', orario da concordare')
+      : 'giorno da concordare';
+    const area = AREE[val('servizio')] || val('servizio');
+
+    const intro = talent ? 'vorrei entrare nella rete di Ponte Creativo.' : 'cerco un professionista per il mio progetto.';
+    const dati = talent
+      ? [voce('Area', area), voce('Sito / portfolio', val('azienda')), voce('Email', val('email'))]
+      : [
+        voce('Azienda / attività', val('azienda')),
+        voce('Servizio', area),
+        voce('Appuntamento', `${CON[con] || 'con te e il professionista'}, ${quando}`),
+        voce('Tempi', val('quando')),
+        voce('Budget indicativo', val('budget')),
+        voce('Email', val('email')),
+      ];
+    const corpo = [
+      `${wa ? 'Buongiorno' : 'Gentile'} Giulia,\n${nome ? `sono ${nome} e ` : ''}${intro}`,
+      dati.filter(Boolean).join('\n'),
+      val('messaggio') ? `${titolo(talent ? 'Presentazione' : 'Il progetto')}${wa ? '' : ':'}\n${val('messaggio')}` : '',
+    ].filter(Boolean).join('\n\n');
+    return {
+      corpo: pulisciMessaggio(corpo),
+      chiusura: pulisciMessaggio(`Resto in attesa di un tuo riscontro.\nCordiali saluti${nome ? `,\n${nome}` : ''}`),
+      oggetto: `${talent ? 'Candidatura alla rete' : 'Richiesta di appuntamento'}${nome ? ` – ${nome}` : ''}`,
+    };
   }
 
   // Mentre si compila, il messaggio compare anche nell'iPhone
   const campi = ['giorno', 'quando', 'budget', 'nome', 'email', 'azienda', 'servizio', 'messaggio'];
   const mostraNelTelefono = () => {
     const compilato = campi.some(val) || form.ruolo.value === 'talento' || !conGiulia();
-    document.dispatchEvent(new CustomEvent('modulo-compilato', { detail: compilato ? componi().testo : '' }));
+    document.dispatchEvent(new CustomEvent('modulo-compilato', { detail: compilato ? { whatsapp: componi('whatsapp'), email: componi('email') } : null }));
   };
   form.addEventListener('input', mostraNelTelefono);
   form.addEventListener('change', mostraNelTelefono);
@@ -355,10 +372,11 @@
     }
 
     // Apri WhatsApp o l'email con il messaggio, in base al pulsante
-    const { talent, testo } = componi();
-    if (e.submitter && e.submitter.dataset.canale === 'email') {
-      const oggetto = `${talent ? 'Candidatura alla rete' : 'Richiesta dal sito'} – ${val('nome')}`;
-      window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(oggetto)}&body=${encodeURIComponent(testo)}`;
+    const canale = e.submitter && e.submitter.dataset.canale === 'email' ? 'email' : 'whatsapp';
+    const { corpo, chiusura, oggetto } = componi(canale);
+    const testo = `${corpo}\n\n${chiusura}`;
+    if (canale === 'email') {
+      window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(oggetto)}&body=${encodeURIComponent(testo.replace(/\n/g, '\r\n'))}`;
     } else {
       window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(testo)}`, '_blank', 'noopener');
     }
@@ -378,15 +396,31 @@
     schermo.dataset.canale = b.dataset.canale;
     schede.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     viste.forEach((v) => { v.hidden = v.dataset.canale !== b.dataset.canale; });
-    if (b.dataset.canale === 'whatsapp') { adatta(); fumetti.scrollTop = fumetti.scrollHeight; }
+    if (b.dataset.canale === 'whatsapp') { adatta(); scorri(); }
   }));
 
   // la casella della chat cresce mentre scrivi, come su WhatsApp
   const chat = schermo.querySelector('.ip-write textarea');
   const barra = schermo.querySelector('.ip-write');
-  let riepilogo = '';   // i dati compilati nel modulo accanto
+  let riepilogo = null;   // i messaggi preparati dal modulo accanto, per WhatsApp e per l'email
+  // mostra il testo con il grassetto di WhatsApp
+  const scrivi = (el, testo) => {
+    el.textContent = '';
+    testo.split(/(\*[^*\n]+\*)/).forEach((pezzo) => {
+      const grassetto = /^\*[^*\n]+\*$/.test(pezzo);
+      const nodo = document.createElement(grassetto ? 'strong' : 'span');
+      nodo.textContent = grassetto ? pezzo.slice(1, -1) : pezzo;
+      el.append(nodo);
+    });
+  };
+  // il messaggio lungo si legge dall'inizio
+  const scorri = () => {
+    const mio = schermo.querySelector('.ip-mio');
+    const fumetti = schermo.querySelector('.ip-chat');
+    fumetti.scrollTop = mio.hidden ? fumetti.scrollHeight : mio.offsetTop - fumetti.offsetTop - 8;
+  };
   const adatta = () => {
-    barra.classList.toggle('scritto', chat.value.trim() !== '' || riepilogo !== '');
+    barra.classList.toggle('scritto', chat.value.trim() !== '' || riepilogo !== null);
     chat.style.height = 'auto';
     chat.style.height = `${Math.max(40, Math.min(chat.scrollHeight, 130))}px`;
   };
@@ -394,15 +428,20 @@
   window.addEventListener('pageshow', adatta);
 
   // i dati del modulo compaiono come messaggio nella chat e nel testo dell'email
-  const fumetti = schermo.querySelector('.ip-chat');
   document.addEventListener('modulo-compilato', (e) => {
     riepilogo = e.detail;
-    schermo.querySelectorAll('.ip-dati').forEach((d) => { d.textContent = riepilogo; d.hidden = !riepilogo; });
+    viste.forEach((v) => {
+      const dati = v.querySelector('.ip-dati');
+      const m = riepilogo && riepilogo[v.dataset.canale];
+      dati.hidden = !m;
+      if (v.dataset.canale === 'whatsapp') scrivi(dati, m ? `${m.corpo}\n\n${m.chiusura}` : '');
+      else dati.textContent = m ? `${m.corpo}\n\n${m.chiusura}` : '';
+    });
+    schermo.querySelector('.ip-oggetto').textContent = riepilogo ? riepilogo.email.oggetto : 'Richiesta informazioni';
     schermo.querySelector('.ip-mail textarea').placeholder = riepilogo ? 'Vuoi aggiungere altro?' : 'Ciao Giulia, vorrei realizzare…';
     schermo.querySelectorAll('.ip-error').forEach((x) => { x.textContent = ''; });
     adatta();
-    schermo.querySelectorAll('.ip-dati').forEach((d) => { d.scrollTop = d.scrollHeight; });
-    fumetti.scrollTop = fumetti.scrollHeight;
+    scorri();
   });
 
   // quello che scrivi resta anche se passi da WhatsApp a Email
@@ -417,14 +456,16 @@
     const campo = v.querySelector('textarea');
     // le emoji arrivano come simboli illeggibili su alcuni telefoni: le tolgo
     const scritto = campo.value.replace(/[\p{Extended_Pictographic}\uFE0F\uFFFD]/gu, '').trim();
-    const testo = [riepilogo, scritto].filter(Boolean).join('\n\n');
+    // quello che si aggiunge a mano va prima dei saluti
+    const m = riepilogo ? riepilogo[v.dataset.canale] : { corpo: '', chiusura: '', oggetto: 'Richiesta informazioni' };
+    const testo = [m.corpo, scritto, m.chiusura].filter(Boolean).join('\n\n');
     if (!testo) {
       v.querySelector('.ip-error').textContent = 'Scrivi prima il tuo messaggio.';
       campo.focus();
       return;
     }
     if (v.dataset.canale === 'email') {
-      window.location.href = `mailto:salvatorisocial10@icloud.com?subject=${encodeURIComponent('Richiesta informazioni')}&body=${encodeURIComponent(testo)}`;
+      window.location.href = `mailto:salvatorisocial10@icloud.com?subject=${encodeURIComponent(m.oggetto)}&body=${encodeURIComponent(testo.replace(/\n/g, '\r\n'))}`;
     } else {
       window.open(`https://wa.me/393520735011?text=${encodeURIComponent(testo)}`, '_blank', 'noopener');
     }

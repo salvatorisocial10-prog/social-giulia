@@ -322,7 +322,7 @@
   // Su WhatsApp i titoli sono in grassetto (*cosi*), nell'email il testo e' semplice.
   const val = (id) => document.getElementById(id).value.trim();
   const CON = { 'Con Giulia': 'con te', 'Con il professionista': 'con il professionista' };
-  const AREE = { Entrambi: 'Siti web e social media', 'Non lo so ancora, consigliami tu': 'Da definire insieme' };
+  const AREE = { 'Non lo so ancora, consigliami tu': 'Da definire insieme' };
   function componi(canale) {
     const wa = canale === 'whatsapp';
     const talent = form.ruolo.value === 'talento';

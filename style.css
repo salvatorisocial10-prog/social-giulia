@@ -698,6 +698,12 @@ section { padding-block: clamp(72px, 10vw, 128px); }
 
 .field { display: grid; gap: .4rem; align-content: start; }
 .field-opt { font-weight: 500; }
+.appt-prev { min-width: 0; margin: 0; padding: 0; border: 0; }
+.appt-prev[hidden] { display: none; }
+.appt-prev legend { padding: 0; margin-bottom: .5rem; font-weight: 700; font-size: .92rem; }
+.appt-prev .chip span { background: rgba(255, 255, 255, .62); border-color: rgba(107, 68, 42, .4); }
+.appt-prev .chip input:checked + span { background: var(--ink); border-color: var(--ink); }
+.appt-prev.invalid .chip span { border-color: #C2362B; }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
 .field label { font-size: .9rem; font-weight: 700; }
 .field input, .field select, .field textarea {

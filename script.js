@@ -300,6 +300,24 @@
     .replace(/^[ \t]+|[ \t]+$/gm, '')
     .trim();
 
+  /* ---------- Preventivo: i settori compaiono solo se si risponde Sì ---------- */
+  const settori = document.getElementById('settori');
+  const settoriErr = settori.querySelector('.error-msg');
+  const preventivo = () => (form.querySelector('input[name="preventivo"]:checked') || {}).value || '';
+  const scelti = () => [...settori.querySelectorAll('input:checked')].map((x) => x.value);
+  const pulisciErrore = () => { settori.classList.remove('invalid'); settoriErr.textContent = ''; };
+  const updatePreventivo = () => { settori.hidden = preventivo() !== 'si'; pulisciErrore(); };
+  form.querySelectorAll('input[name="preventivo"]').forEach((r) => r.addEventListener('change', updatePreventivo));
+  settori.addEventListener('change', pulisciErrore);
+  window.addEventListener('pageshow', updatePreventivo);
+  // per il messaggio: "sì, per siti web, foto e video"
+  const testoPreventivo = () => {
+    if (preventivo() !== 'si') return preventivo() === 'no' ? 'non richiesto' : '';
+    const s = scelti();
+    if (!s.length) return 'sì, settore da definire';
+    return `sì, per ${s.length > 1 ? `${s.slice(0, -1).join(', ')} e ${s[s.length - 1]}` : s[0]}`;
+  };
+
   // Compone il messaggio con i dati del modulo (le voci ancora vuote restano fuori).
   // Su WhatsApp i titoli sono in grassetto (*cosi*), nell'email il testo e' semplice.
   const val = (id) => document.getElementById(id).value.trim();
@@ -327,6 +345,7 @@
         voce('Servizio', area),
         voce('Appuntamento', `${CON[con] || 'con te e il professionista'}, ${quando}`),
         voce('Tempi', val('quando')),
+        voce('Preventivo', testoPreventivo()),
         voce('Budget indicativo', val('budget')),
         voce('Email', val('email')),
       ];
@@ -345,7 +364,7 @@
   // Mentre si compila, il messaggio compare anche nell'iPhone
   const campi = ['giorno', 'quando', 'budget', 'nome', 'email', 'azienda', 'servizio', 'messaggio'];
   const mostraNelTelefono = () => {
-    const compilato = campi.some(val) || form.ruolo.value === 'talento' || !conGiulia();
+    const compilato = campi.some(val) || form.ruolo.value === 'talento' || !conGiulia() || preventivo() !== '';
     document.dispatchEvent(new CustomEvent('modulo-compilato', { detail: compilato ? { whatsapp: componi('whatsapp'), email: componi('email') } : null }));
   };
   form.addEventListener('input', mostraNelTelefono);
@@ -362,6 +381,14 @@
     if (!appointment.hidden && conGiulia() && giorno.value && !ORARI[new Date(`${giorno.value}T00:00`).getDay()]) {
       updateOrari();
       giorno.focus();
+      return;
+    }
+
+    // preventivo richiesto senza settore
+    if (!appointment.hidden && preventivo() === 'si' && !scelti().length) {
+      settori.classList.add('invalid');
+      settoriErr.textContent = 'Scegli almeno un settore.';
+      settori.querySelector('input').focus();
       return;
     }
 

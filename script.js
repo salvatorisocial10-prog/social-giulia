@@ -300,6 +300,41 @@
     .replace(/^[ \t]+|[ \t]+$/gm, '')
     .trim();
 
+  // Compone il messaggio con i dati del modulo (le voci ancora vuote restano fuori)
+  const val = (id) => document.getElementById(id).value.trim();
+  function componi() {
+    const talent = form.ruolo.value === 'talento';
+    const con = (form.querySelector('input[name="appuntamento"]:checked') || {}).value || 'Con Giulia';
+    const data = val('giorno') ? new Date(`${val('giorno')}T12:00`) : null;
+    const quando = con === 'Con Giulia' && data && ORARI[data.getDay()]
+      ? [data.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' }), val('orario') ? `ore ${val('orario')}` : ''].filter(Boolean).join(', ')
+      : '';
+    const voce = (nome, valore) => (valore ? `${nome}: ${valore}` : null);
+    const righe = [
+      talent ? 'Ciao Giulia! Vorrei entrare nella rete di Ponte Creativo.' : 'Ciao Giulia! Cerco un professionista.',
+      '',
+      voce('Nome', val('nome')),
+      voce('Email', val('email')),
+      voce(talent ? 'Sito / portfolio' : 'Azienda', val('azienda')),
+      voce(talent ? 'Area' : 'Servizio', val('servizio')),
+      talent ? null : `Vorrei un appuntamento: ${con}${quando ? ` – ${quando}` : ''}`,
+      talent ? null : voce('Tempi', val('quando')),
+      talent ? null : voce('Budget', val('budget')),
+      val('messaggio') ? `\n${val('messaggio')}` : null,
+    ].filter((r) => r !== null);
+    return { talent, testo: pulisciMessaggio(righe.join('\n')) };
+  }
+
+  // Mentre si compila, il messaggio compare anche nell'iPhone
+  const campi = ['giorno', 'quando', 'budget', 'nome', 'email', 'azienda', 'servizio', 'messaggio'];
+  const mostraNelTelefono = () => {
+    const compilato = campi.some(val) || form.ruolo.value === 'talento' || !conGiulia();
+    document.dispatchEvent(new CustomEvent('modulo-compilato', { detail: compilato ? componi().testo : '' }));
+  };
+  form.addEventListener('input', mostraNelTelefono);
+  form.addEventListener('change', mostraNelTelefono);
+  window.addEventListener('pageshow', mostraNelTelefono);
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const results = required.map(validateField);
@@ -319,38 +354,8 @@
       return;
     }
 
-    // Componi il messaggio con i dati del modulo e apri WhatsApp o l'email, in base al pulsante
-    const val = (id) => document.getElementById(id).value.trim();
-    const talent = form.ruolo.value === 'talento';
-
-    // Dettagli appuntamento (solo per i clienti)
-    let appt = null;
-    if (!talent && appointment) {
-      const con = (form.querySelector('input[name="appuntamento"]:checked') || {}).value || 'Con Giulia';
-      const g = val('giorno')
-        ? new Date(`${val('giorno')}T12:00`).toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' })
-        : '';
-      const quando = con === 'Con Giulia'
-        ? [g, val('orario') ? `ore ${val('orario')}` : ''].filter(Boolean).join(', ')
-        : '';
-      appt = `📅 Vorrei un appuntamento: ${con}${quando ? ` – ${quando}` : ''}`;
-    }
-
-    const righe = [
-      talent ? 'Ciao Giulia! Vorrei entrare nella rete di Ponte Creativo.' : 'Ciao Giulia! Cerco un professionista.',
-      '',
-      `Nome: ${val('nome')}`,
-      `Email: ${val('email')}`,
-      val('azienda') ? `${talent ? 'Sito / portfolio' : 'Azienda'}: ${val('azienda')}` : null,
-      `${talent ? 'Area' : 'Servizio'}: ${val('servizio')}`,
-      appt,
-      talent ? null : `Tempi: ${val('quando')}`,
-      !talent && val('budget') ? `Budget: ${val('budget')}` : null,
-      '',
-      val('messaggio'),
-    ].filter((r) => r !== null);
-
-    const testo = pulisciMessaggio(righe.join('\n'));
+    // Apri WhatsApp o l'email con il messaggio, in base al pulsante
+    const { talent, testo } = componi();
     if (e.submitter && e.submitter.dataset.canale === 'email') {
       const oggetto = `${talent ? 'Candidatura alla rete' : 'Richiesta dal sito'} – ${val('nome')}`;
       window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(oggetto)}&body=${encodeURIComponent(testo)}`;
@@ -373,19 +378,32 @@
     schermo.dataset.canale = b.dataset.canale;
     schede.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     viste.forEach((v) => { v.hidden = v.dataset.canale !== b.dataset.canale; });
-    if (b.dataset.canale === 'whatsapp') adatta();
+    if (b.dataset.canale === 'whatsapp') { adatta(); fumetti.scrollTop = fumetti.scrollHeight; }
   }));
 
   // la casella della chat cresce mentre scrivi, come su WhatsApp
   const chat = schermo.querySelector('.ip-write textarea');
   const barra = schermo.querySelector('.ip-write');
+  let riepilogo = '';   // i dati compilati nel modulo accanto
   const adatta = () => {
-    barra.classList.toggle('scritto', chat.value.trim() !== '');
+    barra.classList.toggle('scritto', chat.value.trim() !== '' || riepilogo !== '');
     chat.style.height = 'auto';
     chat.style.height = `${Math.max(40, Math.min(chat.scrollHeight, 130))}px`;
   };
   barra.addEventListener('click', (e) => { if (!e.target.closest('button')) chat.focus(); });
   window.addEventListener('pageshow', adatta);
+
+  // i dati del modulo compaiono come messaggio nella chat e nel testo dell'email
+  const fumetti = schermo.querySelector('.ip-chat');
+  document.addEventListener('modulo-compilato', (e) => {
+    riepilogo = e.detail;
+    schermo.querySelectorAll('.ip-dati').forEach((d) => { d.textContent = riepilogo; d.hidden = !riepilogo; });
+    schermo.querySelector('.ip-mail textarea').placeholder = riepilogo ? 'Vuoi aggiungere altro?' : 'Ciao Giulia, vorrei realizzare…';
+    schermo.querySelectorAll('.ip-error').forEach((x) => { x.textContent = ''; });
+    adatta();
+    schermo.querySelectorAll('.ip-dati').forEach((d) => { d.scrollTop = d.scrollHeight; });
+    fumetti.scrollTop = fumetti.scrollHeight;
+  });
 
   // quello che scrivi resta anche se passi da WhatsApp a Email
   testi.forEach((t) => t.addEventListener('input', () => {
@@ -398,7 +416,8 @@
     e.preventDefault();
     const campo = v.querySelector('textarea');
     // le emoji arrivano come simboli illeggibili su alcuni telefoni: le tolgo
-    const testo = campo.value.replace(/[\p{Extended_Pictographic}\uFE0F\uFFFD]/gu, '').trim();
+    const scritto = campo.value.replace(/[\p{Extended_Pictographic}\uFE0F\uFFFD]/gu, '').trim();
+    const testo = [riepilogo, scritto].filter(Boolean).join('\n\n');
     if (!testo) {
       v.querySelector('.ip-error').textContent = 'Scrivi prima il tuo messaggio.';
       campo.focus();

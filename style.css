@@ -539,6 +539,8 @@ section { padding-block: clamp(72px, 10vw, 128px); }
 @media (min-width: 901px) {
   .contact-grid { grid-template-rows: auto 1fr; }
   .contact-grid > .contact-form { grid-column: 2; grid-row: 1 / span 2; }
+  /* resta visibile accanto al modulo mentre si compila, anche sugli schermi bassi */
+  .contact-grid > .phone-box { position: sticky; top: min(100px, calc(100vh - 890px)); align-self: start; }
 }
 .iphone--live { position: relative; right: auto; bottom: auto; width: min(300px, 100%); margin: 1.2rem auto 0; text-align: left; }
 .ip-screen { position: absolute; z-index: 1; inset: 1.75% 3.7%; border-radius: 15% / 6.9%; overflow: hidden; display: flex; flex-direction: column; background: #FFF; color: #1c1c1e; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif; font-size: .9rem; line-height: 1.4; }
@@ -584,12 +586,18 @@ section { padding-block: clamp(72px, 10vw, 128px); }
 .ip-name strong, .ip-name small { display: block; }
 .ip-name strong { font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
 .ip-name small { font-size: 11px; color: #5A4636; }
-.ip-chat { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 3px; padding: 10px 14px 12px; }
-.ip-day { align-self: center; margin-bottom: 8px; padding: 4px 11px; border-radius: 999px; color: #4A382E; font-size: 11.5px; font-weight: 600; }
+.ip-chat { flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 10px 14px 12px; }
+.ip-chat > * { flex: none; }
+.ip-day { align-self: center; margin: auto 0 8px; padding: 4px 11px; border-radius: 999px; color: #4A382E; font-size: 11.5px; font-weight: 600; }
 .ip-chat p { position: relative; max-width: 100%; padding: 7px 11px 8px; border-radius: 17px; font-size: 15px; line-height: 1.32; letter-spacing: -.01em; }
 .ip-chat p small { float: right; margin: 6px 0 -3px 9px; font-size: 11px; color: #5A4636; }
 /* l'ultimo fumetto ha l'angolo stretto in basso, al posto della codina */
-.ip-chat p:last-child { border-bottom-left-radius: 5px; }
+.ip-chat p:last-of-type { border-bottom-left-radius: 5px; }
+/* dati compilati nel modulo: nella chat sono il messaggio verde di chi scrive */
+.ip-dati { white-space: pre-line; overflow-wrap: anywhere; font-size: 14px; line-height: 1.36; color: #1E1410; }
+.ip-dati[hidden] { display: none; }
+.ip-mio { align-self: flex-end; max-width: 90%; margin-top: 6px; padding: 8px 12px 9px; border-radius: 17px 17px 5px; background: linear-gradient(145deg, rgba(222, 250, 214, .88), rgba(196, 240, 190, .7)); backdrop-filter: blur(16px) saturate(150%); -webkit-backdrop-filter: blur(16px) saturate(150%); border: 1px solid rgba(255, 255, 255, .75); box-shadow: 0 8px 20px -10px rgba(59, 40, 30, .45), inset 0 1px 0 rgba(255, 255, 255, .85); }
+.ip-mail .ip-dati { max-height: 72%; flex: none; overflow-y: auto; padding: 11px 14px 0; }
 .ip-write { display: flex; align-items: flex-end; gap: 6px; padding: 4px 9px 23px; cursor: text; }
 .ip-plus { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; }
 .ip-write .ip-glass svg { flex: none; width: 22px; height: 22px; }

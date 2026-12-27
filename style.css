@@ -537,11 +537,31 @@ section { padding-block: clamp(72px, 10vw, 128px); }
 .phone-box > p { color: var(--text-body); max-width: 24rem; margin-inline: auto; }
 .phone-box .phone-note { margin-top: 1.5rem; font-size: .88rem; }
 @media (min-width: 901px) {
-  .contact-grid { grid-template-rows: auto 1fr; }
-  .contact-grid > .contact-form { grid-column: 2; grid-row: 1 / span 2; }
-  /* resta visibile accanto al modulo mentre si compila, anche sugli schermi bassi */
-  .contact-grid > .phone-box { position: sticky; top: min(100px, calc(100vh - 890px)); align-self: start; }
+  /* titolo sopra; sotto, iPhone e modulo in due riquadri alti uguali */
+  .contact-grid { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 2.4rem clamp(28px, 4vw, 52px); align-items: stretch; }
+  .contact-grid > .contact-copy { grid-column: 1 / -1; }
+  .contact-grid .contact-copy p:not(.eyebrow) { max-width: 56rem; margin-bottom: .5rem; }
+  .contact-grid > .contact-form { grid-column: 2; grid-row: 2; display: flex; flex-direction: column; }
+  .contact-grid > .phone-box { grid-column: 1; grid-row: 2; }
+  .phone-box { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; padding: clamp(1.2rem, 3vw, 1.9rem) 1.2rem; }
+  .phone-box::before {
+    content: ""; position: absolute; inset: -24px -20px; z-index: -1; --c1: 115px; --c2: 105px;
+    background:
+      radial-gradient(circle var(--c1) at calc(var(--c1) + 2px) calc(var(--c1) + 2px), #B8906C 99%, transparent) no-repeat,
+      radial-gradient(circle var(--c2) at calc(var(--c2) + 2px) calc(100% - var(--c2) - 2px), #D0A987 99%, transparent) no-repeat;
+  }
+  .phone-box::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; border-radius: calc(var(--radius) + 4px);
+    background: linear-gradient(145deg, rgba(255, 255, 255, .7), rgba(250, 244, 236, .56));
+    backdrop-filter: blur(28px) saturate(150%); -webkit-backdrop-filter: blur(28px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, .75);
+    box-shadow: 0 24px 50px -22px rgba(59, 40, 30, .45), 0 0 0 1px rgba(107, 68, 42, .08), inset 0 1px 0 rgba(255, 255, 255, .85);
+  }
+  .phone-box .phone-note { margin-top: auto; margin-bottom: 0; padding-top: 1.2rem; }
+  /* lo spazio che avanza va al riquadro del messaggio, cosi' i due bordi in basso coincidono */
+  .campo-messaggio { flex: 1; grid-template-rows: auto 1fr; }
 }
+@media (min-width: 901px) and (prefers-reduced-transparency: reduce) { .phone-box::after { background: var(--bg-card); } }
 .iphone--live { position: relative; right: auto; bottom: auto; width: min(300px, 100%); margin: 1.2rem auto 0; text-align: left; }
 .ip-screen { position: absolute; z-index: 1; inset: 1.75% 3.7%; border-radius: 15% / 6.9%; overflow: hidden; display: flex; flex-direction: column; background: #FFF; color: #1c1c1e; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif; font-size: .9rem; line-height: 1.4; }
 .ip-screen p { margin: 0; color: inherit; }

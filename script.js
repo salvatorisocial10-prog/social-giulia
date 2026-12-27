@@ -27,8 +27,8 @@
   /* ---------- Header: ombra allo scroll ---------- */
   const header = document.querySelector('.site-header');
   // ogni elemento della barra diventa chiaro quando sotto di lui c'è una parte marrone
-  // (le sezioni scure e, nei Contatti, la scelta selezionata)
-  const scure = '.method, .site-footer, .appt-option input:checked + span';
+  // (le sezioni scure; i pulsanti scuri sono troppo bassi per contare)
+  const scure = '.method, .site-footer';
   const vociBarra = [...header.querySelectorAll('.logo, .main-nav a, .nav-toggle')];
   const onScroll = () => {
     header.classList.toggle('scrolled', window.scrollY > 10);

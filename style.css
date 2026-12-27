@@ -445,26 +445,25 @@ section { padding-block: clamp(72px, 10vw, 128px); }
 @media (min-width: 601px) and (max-width: 900px) { .problem-grid.pro-grid { grid-template-columns: 1fr 1fr; } }
 
 /* ---------- Progetti ---------- */
-.project {
-  display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(32px, 4vw, 56px); align-items: center;
-  position: relative; isolation: isolate; padding: clamp(1.5rem, 4vw, 3rem);
-}
-/* ::before = cerchi di colore, ::after = lastra di vetro */
-.project::before {
-  content: ""; position: absolute; inset: -30px -22px; z-index: -1; --c1: 160px; --c2: 140px;
+/* schede affiancate: 3 per riga su computer, 2 su tablet, 1 su telefono */
+.project-grid { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; }
+/* cerchi di colore dietro alle schede: si intravedono attraverso il vetro */
+.project-grid::before {
+  content: ""; position: absolute; inset: -30px -22px; z-index: -1; --c1: 150px; --c2: 130px;
   background:
     radial-gradient(circle var(--c1) at calc(100% - var(--c1) - 2px) calc(var(--c1) + 2px), #A06B43 99%, transparent) no-repeat,
-    radial-gradient(circle var(--c2) at calc(var(--c2) + 2px) calc(100% - var(--c2) - 2px), #B8906C 99%, transparent) no-repeat;
+    radial-gradient(circle var(--c2) at calc(var(--c2) + 2px) calc(100% - var(--c2) - 2px), #B8906C 99%, transparent) no-repeat,
+    radial-gradient(circle var(--c2) at 46% 58%, #D0A987 99%, transparent) no-repeat;
 }
-.project::after {
-  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: calc(var(--radius) + 8px);
+.project {
+  display: flex; flex-direction: column; gap: 1.1rem; padding: 1.2rem; border-radius: calc(var(--radius) + 4px);
   background: linear-gradient(145deg, rgba(255, 255, 255, .7), rgba(250, 244, 236, .56));
   backdrop-filter: blur(28px) saturate(150%); -webkit-backdrop-filter: blur(28px) saturate(150%);
   border: 1px solid rgba(255, 255, 255, .75);
   box-shadow: 0 24px 50px -22px rgba(59, 40, 30, .45), 0 0 0 1px rgba(107, 68, 42, .08), inset 0 1px 0 rgba(255, 255, 255, .85);
 }
-@media (prefers-reduced-transparency: reduce) { .project::after { background: var(--bg-card); } }
-.project-media { position: relative; padding: 0 7% 9% 0; }
+@media (prefers-reduced-transparency: reduce) { .project { background: var(--bg-card); } }
+.project-media { position: relative; padding: 0 6% 8% 0; }
 .project-media img { display: block; height: auto; background: var(--bg-page); box-shadow: 0 22px 44px -20px rgba(59, 40, 30, .55), 0 0 0 1px rgba(107, 68, 42, .14); }
 .project-pc { width: 100%; border-radius: 14px; }
 /* iPhone 18 Pro nero: proporzioni reali 71,9 x 150 mm. La Dynamic Island e' nell'immagine dello schermo */
@@ -482,15 +481,19 @@ section { padding-block: clamp(72px, 10vw, 128px); }
     linear-gradient(#3a3938, #3a3938) 100% 33% / 1.5% 10.8%;
   background-repeat: no-repeat;
 }
-.project + .project { margin-top: clamp(72px, 8vw, 104px); }
-/* il secondo progetto ha l'immagine a destra, su telefono torna sopra al testo */
-@media (min-width: 901px) {
-  .project--alt { grid-template-columns: 1fr 1.15fr; }
-  .project--alt .project-media { order: 2; }
-}
-.project-label { margin: 0 0 .6rem; font-weight: 700; font-size: .9rem; color: var(--brown-hover); }
-.project-text h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
-.project-text p { color: var(--text-body); }
+.project-text { flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
+.project-text h2 { margin-bottom: .5rem; font-size: 1.28rem; line-height: 1.25; }
+.project-text p { margin: 0; color: var(--text-body); font-size: .95rem; line-height: 1.5; }
+.project-text .project-label { margin-bottom: .35rem; font-weight: 700; color: var(--brown-hover); font-size: .82rem; }
+.project-more { width: 100%; margin-top: auto; padding: .7rem 0 .6rem; font-size: .92rem; }
+.project-more summary { width: fit-content; padding: .3rem 0; cursor: pointer; font-weight: 600; color: var(--brown-hover); }
+.project-more p { margin: .5rem 0 .7rem; font-size: .92rem; }
+.project-more .check-list { margin: 0; gap: .45rem; font-size: .92rem; }
+/* se si apre una scheda, le altre restano come sono */
+.project-text > .text-link { margin-top: 0; }
+.project-grid:has(.project-more[open]) { align-items: start; }
+@media (max-width: 1000px) { .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .project-grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- FAQ ---------- */
 .faq { background: var(--paper-2); }
@@ -1034,7 +1037,7 @@ body:has(.floating-contacts) .footer-bottom { padding-right: 64px; }
   .about-grid { grid-template-columns: 1fr; }
   .steps { grid-template-columns: 1fr; row-gap: 2.2rem; }
   .steps::before { display: none; }
-  .service-grid, .project { grid-template-columns: minmax(0, 1fr); }
+  .service-grid { grid-template-columns: minmax(0, 1fr); }
   /* su mobile le tre esperienze vengono subito dopo "...che mi hanno formata" */
   .why-grid { display: flex; flex-direction: column; gap: 0; }
   .why-intro { display: contents; }
@@ -1063,7 +1066,7 @@ body:has(.floating-contacts) .footer-bottom { padding-right: 64px; }
   .role-switch span { font-size: .85rem; }
   .talents-inner, .footer-inner { max-width: calc(100% - 32px); }
   .footer-inner::before { inset: -20px -12px; --c1: 105px; --c2: 95px; }
-  .project::before { inset: -20px -12px; --c1: 110px; --c2: 105px; }
+  .project-grid::before { inset: -20px -12px; --c1: 110px; --c2: 105px; }
   .about-grid::before { inset: -20px -12px; --c1: 105px; --c2: 95px; }
   .faq-list::before { inset: -20px -12px; --c1: 105px; --c2: 95px; --c3: 80px; }
   .contact-form::before { inset: -20px -12px; --c1: 110px; --c2: 100px; }

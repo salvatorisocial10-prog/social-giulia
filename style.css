@@ -579,12 +579,8 @@ section { padding-block: clamp(72px, 10vw, 128px); }
 .appt-note { margin: 0; font-size: .9rem; color: var(--ink-soft); background: rgba(255, 255, 255, .62); padding: .8rem 1rem; border-radius: var(--radius-sm); }
 .hours { font-size: .9rem; }
 .hours summary { cursor: pointer; font-weight: 700; color: var(--ink-soft); }
-.hours ul { margin-top: .6rem; display: grid; gap: .35rem; }
-.hours li { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-bottom: .35rem; border-bottom: 1px solid rgba(59, 40, 30, .16); }
-.hours li span:first-child { font-weight: 700; }
-.hours li span:last-child { color: var(--ink-soft); }
-.hours li.hours-msg span:last-child { color: var(--coral-dark); font-weight: 500; }
-.hours-email { margin: .7rem 0 0; }
+.hours p { margin: .6rem 0 0; line-height: 1.5; }
+.hours .hours-email { margin-top: .7rem; }
 .hours-email a { font-weight: 700; display: inline-block; overflow-wrap: anywhere; }
 
 .field { display: grid; gap: .4rem; align-content: start; }

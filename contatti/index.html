@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../style.css?v=20261227s" />
+  <link rel="stylesheet" href="../style.css?v=20261227v" />
 </head>
 <body>
   <a class="skip-link" href="#main">Vai al contenuto</a>
@@ -61,35 +61,17 @@
 
           <!-- Prenotazione appuntamento (solo per chi cerca un talento) -->
           <div class="appointment" id="appuntamento">
-            <p class="appt-title">📅 Prenota un appuntamento: con chi vuoi parlare?</p>
-            <div class="appt-options" role="radiogroup" aria-label="Con chi vuoi l'appuntamento?">
-              <label class="appt-option">
-                <input type="radio" name="appuntamento" value="Con Giulia" checked />
-                <span>
-                  <strong>👋 Con me</strong>
-                  <small>Ti ascolto, capisco il progetto e ti consiglio la strada giusta.</small>
-                </span>
-              </label>
-              <label class="appt-option">
-                <input type="radio" name="appuntamento" value="Con il professionista" />
-                <span>
-                  <strong>🎨 Con il professionista</strong>
-                  <small>Fisso io l’appuntamento e voi parlate direttamente.</small>
-                </span>
-              </label>
-              <label class="appt-option">
-                <input type="radio" name="appuntamento" value="Tutti insieme (Giulia + professionista)" />
-                <span>
-                  <strong>🤝 Tutti insieme</strong>
-                  <small>Io, te e il professionista: ne parliamo insieme.</small>
-                </span>
-              </label>
+            <h3 class="form-title">Prenota un appuntamento</h3>
+            <p class="appt-title" id="appt-title">Con chi vuoi parlare?</p>
+            <div class="appt-options" role="radiogroup" aria-labelledby="appt-title">
+              <label class="appt-option"><input type="radio" name="appuntamento" value="Con Giulia" checked /><span>Con me</span></label>
+              <label class="appt-option"><input type="radio" name="appuntamento" value="Con il professionista" /><span>Con il professionista</span></label>
+              <label class="appt-option"><input type="radio" name="appuntamento" value="Tutti insieme (Giulia + professionista)" /><span>Tutti insieme</span></label>
             </div>
-
-            <p class="appt-note" id="appt-note" hidden>Giorno e orario li concordo io con il professionista: ti scrivo su WhatsApp con le sue disponibilità.</p>
+            <p class="appt-note" id="appt-note" aria-live="polite">Ti ascolto, capisco il progetto e ti consiglio la strada giusta.</p>
 
             <div class="appt-when" id="appt-when">
-            <div class="field-row">
+            <div class="field-row due">
               <div class="field">
                 <label for="giorno">Giorno preferito</label>
                 <input type="date" id="giorno" name="giorno" />
@@ -104,13 +86,14 @@
             </div>
 
             <details class="hours">
-              <summary>🕘 Quando possiamo sentirci</summary>
+              <summary>Quando possiamo sentirci</summary>
               <p>Appuntamenti dal lunedì al sabato: scegli giorno e orario nel modulo.</p>
               <p>Non ricevo chiamate, ma puoi scrivermi quando vuoi su WhatsApp o via email: rispondo entro 48 ore.</p>
-              <p class="hours-email">📩 Email: <a href="mailto:salvatorisocial10@icloud.com">salvatorisocial10@icloud.com</a></p>
+              <p class="hours-email">Email: <a href="mailto:salvatorisocial10@icloud.com">salvatorisocial10@icloud.com</a></p>
             </details>
             </div>
 
+            <div class="field-row">
             <div class="field">
               <label for="quando">Entro quando ti serve? *</label>
               <select id="quando" name="quando" required>
@@ -122,7 +105,12 @@
               </select>
               <span class="error-msg" aria-live="polite"></span>
             </div>
-            <fieldset class="field appt-prev">
+            <div class="field">
+              <label for="budget">Hai già un’idea di budget?</label>
+              <input type="text" id="budget" name="budget" placeholder="Facoltativo, anche indicativo" autocomplete="off" />
+            </div>
+            </div>
+            <fieldset class="field appt-prev appt-riga">
               <legend>Ti serve un preventivo? <span class="field-opt">(facoltativa)</span></legend>
               <div class="chips">
                 <label class="chip"><input type="radio" name="preventivo" value="si" /><span>Sì</span></label>
@@ -139,47 +127,45 @@
               </div>
               <span class="error-msg" aria-live="polite"></span>
             </fieldset>
-            <div class="field">
-              <label for="budget">Hai già un’idea di budget? <span class="field-opt">(facoltativa)</span></label>
-              <input type="text" id="budget" name="budget" placeholder="Anche solo indicativa" autocomplete="off" />
-            </div>
           </div>
 
-          <div class="field">
-            <label for="nome">Nome e cognome *</label>
-            <input type="text" id="nome" name="nome" autocomplete="name" required />
-            <span class="error-msg" aria-live="polite"></span>
-          </div>
-
+          <h3 class="form-title">I tuoi dati e il progetto</h3>
           <div class="field-row">
+            <div class="field">
+              <label for="nome">Nome e cognome *</label>
+              <input type="text" id="nome" name="nome" autocomplete="name" required />
+              <span class="error-msg" aria-live="polite"></span>
+            </div>
             <div class="field">
               <label for="email">Email *</label>
               <input type="email" id="email" name="email" autocomplete="email" required />
               <span class="error-msg" aria-live="polite"></span>
             </div>
+          </div>
+
+          <div class="field-row">
             <div class="field">
               <label for="azienda">Azienda / attività</label>
               <input type="text" id="azienda" name="azienda" autocomplete="organization" />
             </div>
-          </div>
-
-          <div class="field">
-            <label for="servizio">Di cosa hai bisogno? *</label>
-            <select id="servizio" name="servizio" required>
-              <option value="">Seleziona un’area</option>
-              <option>Siti Web su Misura</option>
-              <option>Social Media &amp; Contenuti</option>
-              <option>Siti web e social media</option>
-              <option>Foto</option>
-              <option>Video</option>
-              <option>Non lo so ancora, consigliami tu</option>
-            </select>
-            <span class="error-msg" aria-live="polite"></span>
+            <div class="field">
+              <label for="servizio">Di cosa hai bisogno? *</label>
+              <select id="servizio" name="servizio" required>
+                <option value="">Seleziona un’area</option>
+                <option>Siti Web su Misura</option>
+                <option>Social Media &amp; Contenuti</option>
+                <option>Siti web e social media</option>
+                <option>Foto</option>
+                <option>Video</option>
+                <option>Non lo so ancora, consigliami tu</option>
+              </select>
+              <span class="error-msg" aria-live="polite"></span>
+            </div>
           </div>
 
           <div class="field">
             <label for="messaggio">Raccontami il progetto *</label>
-            <textarea id="messaggio" name="messaggio" rows="4" placeholder="Obiettivi, idee, esempi che ti piacciono…" required></textarea>
+            <textarea id="messaggio" name="messaggio" rows="3" placeholder="Obiettivi, idee, esempi che ti piacciono…" required></textarea>
             <span class="error-msg" aria-live="polite"></span>
           </div>
 
@@ -189,6 +175,7 @@
           </label>
           <span class="error-msg error-privacy" aria-live="polite"></span>
 
+          <div class="form-invio">
           <button type="submit" class="btn btn-whatsapp btn-block" data-canale="whatsapp">
             <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.2 8.2 0 0 1 5.83 2.42 8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.22-8.24 8.22Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.1-.23-.16-.48-.29Z"/></svg>
             Invia su WhatsApp
@@ -197,6 +184,7 @@
             <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm-1 1 9 7 9-7"/></svg>
             Invia via email
           </button>
+          </div>
           <p class="wa-note">Si aprirà WhatsApp o la tua email con il messaggio già scritto: ti basta premere invio.</p>
           <p class="form-success" id="form-success" role="status" hidden>Perfetto! Se non si è aperto nulla, scrivimi su <a href="https://wa.me/393520735011" target="_blank" rel="noopener">WhatsApp</a> al +39 352 073 5011 o a <a href="mailto:salvatorisocial10@icloud.com">salvatorisocial10@icloud.com</a>.</p>
         </form>
@@ -308,6 +296,6 @@
     </div>
   </footer>
 
-  <script src="../script.js?v=20261227s"></script>
+  <script src="../script.js?v=20261227v"></script>
 </body>
 </html>

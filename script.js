@@ -227,7 +227,10 @@
   function updateAppt() {
     if (!apptWhen) return;
     apptWhen.hidden = !conGiulia();
-    apptNote.hidden = conGiulia();
+    const con = form.querySelector('input[name="appuntamento"]:checked').value;
+    apptNote.textContent = conGiulia()
+      ? 'Ti ascolto, capisco il progetto e ti consiglio la strada giusta.'
+      : `${con === 'Con il professionista' ? 'Fisso io l’appuntamento e voi parlate direttamente.' : 'Io, te e il professionista: ne parliamo insieme.'} Giorno e orario li concordo io con il professionista: ti scrivo su WhatsApp con le sue disponibilità.`;
   }
   form.querySelectorAll('input[name="appuntamento"]').forEach((r) => r.addEventListener('change', updateAppt));
   updateAppt();

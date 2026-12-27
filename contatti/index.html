@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../style.css?v=20261227c" />
+  <link rel="stylesheet" href="../style.css?v=20261227d" />
 </head>
 <body>
   <a class="skip-link" href="#main">Vai al contenuto</a>
@@ -115,6 +115,22 @@
               <p class="hours-email">📩 Email: <a href="mailto:salvatorisocial10@icloud.com">salvatorisocial10@icloud.com</a></p>
             </details>
             </div>
+
+            <div class="field">
+              <label for="quando">Entro quando ti serve? *</label>
+              <select id="quando" name="quando" required>
+                <option value="">Scegli i tempi</option>
+                <option>Urgente (entro 2 settimane)</option>
+                <option>Entro 1 mese</option>
+                <option>Entro 2–3 mesi</option>
+                <option>Sono flessibile</option>
+              </select>
+              <span class="error-msg" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="budget">Hai già un’idea di budget? <span class="field-opt">(facoltativa)</span></label>
+              <input type="text" id="budget" name="budget" placeholder="Anche solo indicativa" autocomplete="off" />
+            </div>
           </div>
 
           <div class="field">
@@ -149,7 +165,7 @@
 
           <div class="field">
             <label for="messaggio">Raccontami il progetto *</label>
-            <textarea id="messaggio" name="messaggio" rows="4" placeholder="Obiettivi, tempistiche, budget indicativo…" required></textarea>
+            <textarea id="messaggio" name="messaggio" rows="4" placeholder="Obiettivi, idee, esempi che ti piacciono…" required></textarea>
             <span class="error-msg" aria-live="polite"></span>
           </div>
 
@@ -218,6 +234,6 @@
     </div>
   </footer>
 
-  <script src="../script.js?v=20261227c"></script>
+  <script src="../script.js?v=20261227d"></script>
 </body>
 </html>

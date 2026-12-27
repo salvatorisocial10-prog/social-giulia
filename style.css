@@ -593,6 +593,7 @@ section { padding-block: clamp(72px, 10vw, 128px); }
 .hours-email a { font-weight: 700; display: inline-block; overflow-wrap: anywhere; }
 
 .field { display: grid; gap: .4rem; align-content: start; }
+.field-opt { font-weight: 500; }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
 .field label { font-size: .9rem; font-weight: 700; }
 .field input, .field select, .field textarea {

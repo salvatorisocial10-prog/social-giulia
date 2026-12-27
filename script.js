@@ -147,7 +147,7 @@
     labelMsg.textContent = talent ? 'Presentati e lasciami il link al portfolio *' : 'Raccontami il progetto *';
     textarea.placeholder = talent
       ? 'Competenze, anni di esperienza, link a portfolio o profilo…'
-      : 'Obiettivi, tempistiche, budget indicativo…';
+      : 'Obiettivi, idee, esempi che ti piacciono…';
     labelAzienda.textContent = talent ? 'Sito / portfolio' : 'Azienda / attività';
     // la prenotazione dell'appuntamento è per chi cerca un professionista
     if (appointment) appointment.hidden = talent;
@@ -259,6 +259,7 @@
   /* ---------- Form: validazione e invio ---------- */
   const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const messages = {
+    quando: 'Indica entro quando ti serve.',
     nome: 'Inserisci il tuo nome.',
     email: 'Inserisci un indirizzo email valido.',
     servizio: 'Seleziona un’area.',
@@ -272,13 +273,14 @@
     let ok = v.length > 0;
     if (input.type === 'email') ok = emailRe.test(v);
     if (input.id === 'messaggio') ok = v.length >= 10;
+    if (input.id === 'quando' && appointment.hidden) ok = true; // chi si candida non vede questa domanda
     field.classList.toggle('invalid', !ok);
     input.setAttribute('aria-invalid', String(!ok));
     err.textContent = ok ? '' : messages[input.id];
     return ok;
   }
 
-  const required = ['nome', 'email', 'servizio', 'messaggio'].map((id) => document.getElementById(id));
+  const required = ['quando', 'nome', 'email', 'servizio', 'messaggio'].map((id) => document.getElementById(id));
   required.forEach((input) => {
     input.addEventListener('blur', () => validateField(input));
     input.addEventListener('input', () => { if (input.closest('.field').classList.contains('invalid')) validateField(input); });
@@ -342,6 +344,8 @@
       val('azienda') ? `${talent ? 'Sito / portfolio' : 'Azienda'}: ${val('azienda')}` : null,
       `${talent ? 'Area' : 'Servizio'}: ${val('servizio')}`,
       appt,
+      talent ? null : `Tempi: ${val('quando')}`,
+      !talent && val('budget') ? `Budget: ${val('budget')}` : null,
       '',
       val('messaggio'),
     ].filter((r) => r !== null);

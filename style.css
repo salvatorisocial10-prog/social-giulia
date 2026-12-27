@@ -440,6 +440,15 @@ section { padding-block: clamp(72px, 10vw, 128px); }
 .talents .btn { flex-shrink: 0; background: var(--coral); color: var(--white); box-shadow: 0 10px 24px -10px rgba(107, 68, 42, .7); }
 .talents .btn:hover { background: var(--coral-dark); }
 
+/* ---------- Professionisti ---------- */
+.pro-grid { margin-top: 0; }
+.pro-grid .problem-item { display: flex; flex-direction: column; }
+.pro-grid h2 { font-size: 1.35rem; margin-bottom: .5rem; }
+.pro-grid .pro-when { margin-top: auto; padding-top: 1rem; font-size: .95rem; }
+.pro-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 1.6rem; margin-top: 4rem; text-align: center; }
+.pro-cta p { margin: 0; font-family: var(--font-display); font-size: clamp(1.2rem, 2.2vw, 1.5rem); }
+@media (min-width: 601px) and (max-width: 900px) { .problem-grid.pro-grid { grid-template-columns: 1fr 1fr; } }
+
 /* ---------- Progetti ---------- */
 .project {
   display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(32px, 4vw, 56px); align-items: center;
@@ -824,7 +833,7 @@ body:has(.floating-contacts) .footer-bottom { padding-right: 64px; }
   .main-nav, .main-nav ul { gap: 1.4rem; }
 }
 /* tablet orizzontale e finestre strette: le cinque voci e il bottone restano su una riga */
-@media (min-width: 901px) and (max-width: 1024px) {
+@media (min-width: 901px) and (max-width: 1099px) {
   .main-nav, .main-nav ul { gap: 1.05rem; }
   .main-nav a { white-space: nowrap; }
   .main-nav ul a { font-size: .88rem; letter-spacing: 0; }

@@ -216,9 +216,8 @@ section { padding-block: clamp(72px, 10vw, 128px); }
 }
 @media (prefers-reduced-transparency: reduce) { .bridge-panel { background: var(--bg-card); } }
 .bridge-svg { display: block; width: 100%; height: auto; }
-.arch { stroke-dasharray: 600; stroke-dashoffset: 600; animation: draw 1.8s .3s var(--ease) forwards; }
-.spark { offset-path: path("M50 220Q240 -60 430 220"); animation: travel 5s 2s ease-in-out infinite; opacity: 0; }
-.spark-b { offset-path: path("M430 220Q240 -60 50 220"); }
+.spark { offset-path: path("M50 222Q240 -46 430 222"); animation: travel 5s 2s ease-in-out infinite; opacity: 0; }
+.spark-b { offset-path: path("M430 222Q240 -46 50 222"); }
 .bridge-text { margin: 1.1rem 0 0; padding: 1.1rem clamp(0px, 2vw, 1.5rem) 0; border-top: 1px solid rgba(59, 40, 30, .16); text-align: center; font-size: .97rem; line-height: 1.5; color: var(--text-body); }
 .bridge-text strong { color: var(--brown-dark); }
 .bridge-ends {
@@ -236,7 +235,6 @@ section { padding-block: clamp(72px, 10vw, 128px); }
   .bridge-ends small { font-size: .78rem; }
 }
 
-@keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes travel {
   0% { offset-distance: 0%; opacity: 0; }
   10%, 85% { opacity: 1; }
@@ -1088,7 +1086,6 @@ body:has(.floating-contacts) .footer-bottom { padding-right: 64px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   html { scroll-behavior: auto; }
-  .arch { stroke-dashoffset: 0; }
   .spark { display: none; }
 }
 

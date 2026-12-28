@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261228a" />
+  <link rel="stylesheet" href="style.css?v=20261228c" />
 </head>
 <body>
   <a class="skip-link" href="#main">Vai al contenuto</a>
@@ -63,26 +63,13 @@
         <div class="hero-visual reveal">
           <div class="bridge-panel">
             <svg viewBox="0 26 480 260" class="bridge-svg" aria-hidden="true">
-              <defs>
-                <linearGradient id="arc" x1="0" x2="1">
-                  <stop offset="0" stop-color="var(--brown-dark)"/>
-                  <stop offset=".5" stop-color="var(--brown-primary)"/>
-                  <stop offset="1" stop-color="var(--brown-dark)"/>
-                </linearGradient>
-              </defs>
-              <!-- tiranti -->
-              <path d="M88 220v-31.5M126 220v-72M164 220v-100.9M202 220v-118.2M240 220v-124M278 220v-118.2M316 220v-100.9M354 220v-72M392 220v-31.5" stroke="var(--brown-muted)" stroke-width="1.25" opacity=".6"/>
-              <!-- arco -->
-              <path d="M64 220Q240 -28 416 220" fill="none" stroke="var(--brown-muted)" stroke-width="1.5"/>
-              <path class="arch" d="M50 220Q240 -60 430 220" fill="none" stroke="url(#arc)" stroke-width="5"/>
-              <!-- piloni e impalcato -->
-              <path d="M42 226h16v32h-16zM422 226h16v32h-16z" fill="var(--brown-dark)"/>
-              <rect x="12" y="218" width="456" height="8" rx="1.5" fill="var(--brown-dark)"/>
+              <!-- ponte: immagine con sfondo trasparente -->
+              <image href="img/ponte.webp?v=1" x="8" y="68.9" width="464.7" height="194.2"/>
               <!-- acqua -->
               <path d="M20 262h440M84 271h312M150 280h180" stroke="var(--border-soft)" stroke-width="1.5" stroke-linecap="round"/>
               <!-- le due parti che si incontrano al centro -->
-              <circle class="spark" r="4.5" fill="var(--brown-primary)"/>
-              <circle class="spark spark-b" r="4.5" fill="var(--brown-primary)"/>
+              <circle class="spark" r="4" fill="#FFF1DF" stroke="var(--brown-primary)" stroke-width="1.5"/>
+              <circle class="spark spark-b" r="4" fill="#FFF1DF" stroke="var(--brown-primary)" stroke-width="1.5"/>
               <!-- Social.Giulia al centro -->
               <circle cx="240" cy="80" r="46" fill="var(--bg-card)" stroke="var(--border-soft)" stroke-width="1.5"/>
               <image href="img/logo.png" x="209" y="61" width="62" height="38"/>
@@ -219,6 +206,6 @@
     </a>
   </div>
 
-  <script src="script.js?v=20261228a"></script>
+  <script src="script.js?v=20261228c"></script>
 </body>
 </html>

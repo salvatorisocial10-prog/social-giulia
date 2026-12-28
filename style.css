@@ -273,7 +273,7 @@ section { padding-block: clamp(72px, 10vw, 128px); }
   content: ""; position: absolute; inset: -28px -22px; z-index: -1; --c1: 125px; --c2: 110px; --c3: 90px;
   background:
     radial-gradient(circle var(--c1) at calc(100% - var(--c1) - 2px) calc(var(--c1) + 2px), #A06B43 99%, transparent) no-repeat,
-    radial-gradient(circle var(--c2) at calc(var(--c2) + 2px) calc(100% - var(--c2) - 2px), #B8906C 99%, transparent) no-repeat,
+    radial-gradient(circle var(--c2) at calc(var(--c2) + 2px) var(--y2, calc(100% - var(--c2) - 2px)), #B8906C 99%, transparent) no-repeat,
     radial-gradient(circle var(--c3) at 50% 50%, #D0A987 99%, transparent) no-repeat;
 }
 .problem-item {
@@ -438,6 +438,12 @@ section { padding-block: clamp(72px, 10vw, 128px); }
 .pro-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 1.6rem; margin-top: 4rem; text-align: center; }
 .pro-cta p { margin: 0; font-family: var(--font-display); font-size: clamp(1.2rem, 2.2vw, 1.5rem); }
 @media (min-width: 601px) and (max-width: 900px) { .problem-grid.pro-grid { grid-template-columns: 1fr 1fr; } }
+/* se l'ultima scheda resta sola nella riga, sta al centro */
+@media (min-width: 901px) {
+  .pro-grid .problem-item:last-child:nth-child(3n+1) { grid-column: 2; }
+  .pro-grid::before { --y2: 58%; } /* il cerchio a sinistra resta dietro alle schede */
+}
+@media (min-width: 601px) and (max-width: 900px) { .pro-grid .problem-item:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - .75rem); } .pro-grid::before { --y2: 66%; } }
 
 /* ---------- Progetti ---------- */
 /* schede affiancate: 3 per riga su computer, 2 su tablet, 1 su telefono */

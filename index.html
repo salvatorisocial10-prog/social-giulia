@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261228c" />
+  <link rel="stylesheet" href="style.css?v=20261228d" />
 </head>
 <body>
   <a class="skip-link" href="#main">Vai al contenuto</a>
@@ -67,9 +67,15 @@
               <image href="img/ponte.webp?v=1" x="8" y="68.9" width="464.7" height="194.2"/>
               <!-- acqua -->
               <path d="M20 262h440M84 271h312M150 280h180" stroke="var(--border-soft)" stroke-width="1.5" stroke-linecap="round"/>
-              <!-- le due parti che si incontrano al centro -->
-              <circle class="spark" r="4" fill="#FFF1DF" stroke="var(--brown-primary)" stroke-width="1.5"/>
-              <circle class="spark spark-b" r="4" fill="#FFF1DF" stroke="var(--brown-primary)" stroke-width="1.5"/>
+              <!-- le due parti che si avvicinano al centro: azienda a sinistra, professionista a destra -->
+              <g class="spark">
+                <circle r="19" fill="var(--bg-card)" stroke="var(--brown-primary)" stroke-width="1.5"/>
+                <path d="M-8.500 10V-7.500a1.500 1.500 0 0 1 1.500-1.500H1a1.500 1.500 0 0 1 1.500 1.500V10M2.500-2.500H7A1.500 1.500 0 0 1 8.500-1V10M-10.500 10h21M-5-5h1.500M-1.500-5H0M-5-1h1.500M-1.500-1H0M5 2h.8M5 5.500h.8M-4.500 10V4.500h3V10" fill="none" stroke="var(--brown-dark)" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <g class="spark spark-b">
+                <circle r="19" fill="var(--bg-card)" stroke="var(--brown-primary)" stroke-width="1.5"/>
+                <path d="M3.600-7.200a3.600 3.600 0 1 1-7.200 0 3.600 3.600 0 0 1 7.200 0ZM-8.500 3.500C-8 0-5-1.200 0-1.200S8 0 8.500 3.500M-6 9.500V4.500a1.200 1.200 0 0 1 1.200-1.200h9.600A1.200 1.200 0 0 1 6 4.500v5M-9 9.800H9" fill="none" stroke="var(--brown-dark)" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
               <!-- Social.Giulia al centro -->
               <circle cx="240" cy="80" r="46" fill="var(--bg-card)" stroke="var(--border-soft)" stroke-width="1.5"/>
               <image href="img/logo.png" x="209" y="61" width="62" height="38"/>
@@ -206,6 +212,6 @@
     </a>
   </div>
 
-  <script src="script.js?v=20261228c"></script>
+  <script src="script.js?v=20261228d"></script>
 </body>
 </html>

@@ -216,7 +216,8 @@ section { padding-block: clamp(72px, 10vw, 128px); }
 }
 @media (prefers-reduced-transparency: reduce) { .bridge-panel { background: var(--bg-card); } }
 .bridge-svg { display: block; width: 100%; height: auto; }
-.spark { offset-path: path("M50 222Q240 -46 430 222"); animation: travel 5s 2s ease-in-out infinite; opacity: 0; }
+/* simboli dell'azienda e del professionista: salgono sull'arco verso Social.Giulia e tornano, sempre visibili */
+.spark { offset-path: path("M50 222Q240 -46 430 222"); offset-rotate: 0deg; offset-distance: 14%; animation: travel 7s 1.5s ease-in-out infinite; }
 .spark-b { offset-path: path("M430 222Q240 -46 50 222"); }
 .bridge-text { margin: 1.1rem 0 0; padding: 1.1rem clamp(0px, 2vw, 1.5rem) 0; border-top: 1px solid rgba(59, 40, 30, .16); text-align: center; font-size: .97rem; line-height: 1.5; color: var(--text-body); }
 .bridge-text strong { color: var(--brown-dark); }
@@ -235,11 +236,7 @@ section { padding-block: clamp(72px, 10vw, 128px); }
   .bridge-ends small { font-size: .78rem; }
 }
 
-@keyframes travel {
-  0% { offset-distance: 0%; opacity: 0; }
-  10%, 85% { opacity: 1; }
-  100% { offset-distance: 50%; opacity: 0; }
-}
+@keyframes travel { 0%, 12%, 100% { offset-distance: 14%; } 45%, 68% { offset-distance: 35%; } }
 
 /* ---------- Cos'è ---------- */
 .about { background: var(--paper-2); }
@@ -1086,7 +1083,7 @@ body:has(.floating-contacts) .footer-bottom { padding-right: 64px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   html { scroll-behavior: auto; }
-  .spark { display: none; }
+  .spark { animation: none; offset-distance: 28%; }
 }
 
 /* ---------- Palette marrone: elementi su sfondo scuro (caffè espresso) ---------- */

@@ -496,12 +496,15 @@ section { padding-block: clamp(72px, 10vw, 128px); }
 .project-grid:has(.project-more[open]) { align-items: start; }
 @media (max-width: 1000px) { .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .project-grid { grid-template-columns: minmax(0, 1fr); } }
-/* se l'ultima scheda resta sola nella riga, sta al centro */
+/* le schede dell'ultima riga stanno al centro, che siano una o due */
 @media (min-width: 1001px) {
-  .project-grid .project:last-child:nth-child(3n+1) { grid-column: 2; }
-  .project-grid:has(.project:last-child:nth-child(3n+1))::before { --y2: 40%; } /* il cerchio a sinistra resta dietro alle schede */
+  .project-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .project { grid-column: span 2; }
+  .project:last-child:nth-child(3n+1) { grid-column: 3 / span 2; }
+  .project:nth-last-child(2):nth-child(3n+1) { grid-column: 2 / span 2; }
+  .project-grid:has(.project:last-child:not(:nth-child(3n)))::before { --y2: 40%; } /* il cerchio a sinistra resta dietro alle schede */
 }
-@media (min-width: 641px) and (max-width: 1000px) { .project-grid .project:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - .7rem); } }
+@media (min-width: 641px) and (max-width: 1000px) { .project-grid .project:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - .7rem); } .project-grid:has(.project:last-child:nth-child(odd))::before { --y2: 54%; } }
 
 /* ---------- FAQ ---------- */
 .faq { background: var(--paper-2); }

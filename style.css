@@ -372,7 +372,7 @@ section { padding-block: clamp(72px, 10vw, 128px); }
 /* ---------- Method ---------- */
 .method { background: var(--ink); color: var(--paper); position: relative; overflow: hidden; }
 .section-head--light .eyebrow { color: var(--sun); }
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; position: relative; counter-reset: step; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; position: relative; counter-reset: step; }
 .steps::before {
   content: ""; position: absolute; top: 28px; left: 8%; right: 8%; height: 2px;
   background: repeating-linear-gradient(90deg, rgba(250, 247, 242, .35) 0 8px, transparent 8px 16px);

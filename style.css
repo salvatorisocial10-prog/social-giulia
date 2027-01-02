@@ -262,6 +262,28 @@ section { padding-block: clamp(72px, 10vw, 128px); }
 .story-text .story-place { margin: 0; font-weight: 600; color: var(--brown-hover); }
 @media (max-width: 800px) { .story-card { grid-template-columns: 1fr; } .story-wrap::before { inset: -20px -12px; --c1: 105px; --c2: 95px; } }
 
+/* come funziona: quattro passaggi, 4 per riga su computer, 2 su tablet, 1 su telefono */
+.how-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem; position: relative; isolation: isolate; }
+.how-grid::before {
+  content: ""; position: absolute; inset: -28px -22px; z-index: -1; --c1: 115px; --c2: 100px;
+  background:
+    radial-gradient(circle var(--c1) at calc(100% - var(--c1) - 2px) calc(var(--c1) + 2px), #A06B43 99%, transparent) no-repeat,
+    radial-gradient(circle var(--c2) at calc(var(--c2) + 2px) calc(100% - var(--c2) - 2px), #B8906C 99%, transparent) no-repeat;
+}
+.how-card {
+  padding: 1.6rem 1.4rem; border-radius: var(--radius);
+  background: linear-gradient(145deg, rgba(255, 255, 255, .7), rgba(250, 244, 236, .56));
+  backdrop-filter: blur(24px) saturate(150%); -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, .75);
+  box-shadow: 0 16px 34px -20px rgba(59, 40, 30, .42), 0 0 0 1px rgba(107, 68, 42, .07), inset 0 1px 0 rgba(255, 255, 255, .85);
+}
+@media (prefers-reduced-transparency: reduce) { .how-card { background: var(--bg-card); } }
+.how-num { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 1rem; border-radius: 50%; background: var(--brown-primary); color: var(--bg-card); font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; }
+.how-card h3 { margin-bottom: .45rem; font-size: 1.2rem; line-height: 1.25; }
+.how-card p { margin: 0; color: var(--text-body); font-size: 1rem; }
+@media (max-width: 1000px) { .how-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .how-grid { grid-template-columns: minmax(0, 1fr); } .how-grid::before { inset: -20px -12px; } }
+
 .about { background: var(--paper-2); }
 .about-note { color: var(--ink-soft); margin: 0; }
 .about-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; max-width: 920px; margin-inline: auto; position: relative; isolation: isolate; }

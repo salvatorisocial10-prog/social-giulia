@@ -449,6 +449,7 @@ section { padding-block: clamp(72px, 10vw, 128px); }
 
 /* ---------- Talents ---------- */
 .talents { padding-block: 0 clamp(72px, 10vw, 128px); }
+.about + .talents { padding-top: clamp(72px, 10vw, 128px); }
 .talents-inner {
   display: flex; align-items: center; justify-content: space-between; gap: 2rem;
   position: relative; isolation: isolate; color: var(--ink);

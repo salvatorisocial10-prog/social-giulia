@@ -262,6 +262,7 @@ section { padding-block: clamp(72px, 10vw, 128px); }
 .story-text .story-place { margin: 0; font-weight: 600; color: var(--brown-hover); }
 @media (max-width: 800px) { .story-card { grid-template-columns: 1fr; } .story-wrap::before { inset: -20px -12px; --c1: 105px; --c2: 95px; } }
 
+.how { padding-top: 0; }
 /* come funziona: quattro passaggi, 4 per riga su computer, 2 su tablet, 1 su telefono */
 .how-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem; position: relative; isolation: isolate; }
 .how-grid::before {

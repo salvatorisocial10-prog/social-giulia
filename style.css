@@ -239,6 +239,29 @@ section { padding-block: clamp(72px, 10vw, 128px); }
 @keyframes travel { 0%, 12%, 100% { offset-distance: 14%; } 45%, 68% { offset-distance: 35%; } }
 
 /* ---------- Cos'è ---------- */
+/* la storia, in una scheda di vetro con i cerchi dietro */
+.story { padding-top: 0; }
+.story-wrap { position: relative; isolation: isolate; }
+.story-wrap::before {
+  content: ""; position: absolute; inset: -30px -22px; z-index: -1; --c1: 125px; --c2: 105px;
+  background:
+    radial-gradient(circle var(--c1) at calc(100% - var(--c1) - 2px) calc(var(--c1) + 2px), #A06B43 99%, transparent) no-repeat,
+    radial-gradient(circle var(--c2) at calc(var(--c2) + 2px) calc(100% - var(--c2) - 2px), #B8906C 99%, transparent) no-repeat;
+}
+.story-card {
+  display: grid; grid-template-columns: 1fr 1.5fr; gap: clamp(24px, 4vw, 56px); align-items: center;
+  padding: clamp(1.6rem, 4vw, 3rem); border-radius: calc(var(--radius) + 4px);
+  background: linear-gradient(145deg, rgba(255, 255, 255, .7), rgba(250, 244, 236, .56));
+  backdrop-filter: blur(28px) saturate(150%); -webkit-backdrop-filter: blur(28px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, .75);
+  box-shadow: 0 24px 50px -22px rgba(59, 40, 30, .45), 0 0 0 1px rgba(107, 68, 42, .08), inset 0 1px 0 rgba(255, 255, 255, .85);
+}
+@media (prefers-reduced-transparency: reduce) { .story-card { background: var(--bg-card); } }
+.story-card h2 { margin: 0; }
+.story-text p { margin: 0 0 1rem; color: var(--text-body); }
+.story-text .story-place { margin: 0; font-weight: 600; color: var(--brown-hover); }
+@media (max-width: 800px) { .story-card { grid-template-columns: 1fr; } .story-wrap::before { inset: -20px -12px; --c1: 105px; --c2: 95px; } }
+
 .about { background: var(--paper-2); }
 .about-note { color: var(--ink-soft); margin: 0; }
 .about-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; max-width: 920px; margin-inline: auto; position: relative; isolation: isolate; }

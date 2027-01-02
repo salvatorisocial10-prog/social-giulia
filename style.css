@@ -453,7 +453,7 @@ section { padding-block: clamp(72px, 10vw, 128px); }
   content: ""; position: absolute; inset: -30px -22px; z-index: -1; --c1: 150px; --c2: 130px;
   background:
     radial-gradient(circle var(--c1) at calc(100% - var(--c1) - 2px) calc(var(--c1) + 2px), #A06B43 99%, transparent) no-repeat,
-    radial-gradient(circle var(--c2) at calc(var(--c2) + 2px) calc(100% - var(--c2) - 2px), #B8906C 99%, transparent) no-repeat,
+    radial-gradient(circle var(--c2) at calc(var(--c2) + 2px) var(--y2, calc(100% - var(--c2) - 2px)), #B8906C 99%, transparent) no-repeat,
     radial-gradient(circle var(--c2) at 46% 58%, #D0A987 99%, transparent) no-repeat;
 }
 .project {
@@ -492,9 +492,16 @@ section { padding-block: clamp(72px, 10vw, 128px); }
 .project-more .check-list { margin: 0; gap: .45rem; font-size: .92rem; }
 /* se si apre una scheda, le altre restano come sono */
 .project-text > .text-link { margin-top: 0; }
+.project-text > p + .text-link { margin-top: auto; padding-top: .9rem; } /* scheda senza "Dettagli" */
 .project-grid:has(.project-more[open]) { align-items: start; }
 @media (max-width: 1000px) { .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .project-grid { grid-template-columns: minmax(0, 1fr); } }
+/* se l'ultima scheda resta sola nella riga, sta al centro */
+@media (min-width: 1001px) {
+  .project-grid .project:last-child:nth-child(3n+1) { grid-column: 2; }
+  .project-grid:has(.project:last-child:nth-child(3n+1))::before { --y2: 40%; } /* il cerchio a sinistra resta dietro alle schede */
+}
+@media (min-width: 641px) and (max-width: 1000px) { .project-grid .project:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - .7rem); } }
 
 /* ---------- FAQ ---------- */
 .faq { background: var(--paper-2); }
